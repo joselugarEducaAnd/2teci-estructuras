@@ -2,8 +2,9 @@
 <html lang="es" id="exe-20260825115631PAGE04">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>Vigas y diagramas N/V/M | Estructuras</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Estructuras">
@@ -46,14 +47,9 @@
 <div class="box-content">
 <div id="20260825115631IDEV004" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260825115631IDEV004&quot;}">
 <style class="chrome-sda">.exe-content{--chrome:#3d6694;--chrome-osc:#294d75;--chrome-tinte:#eff3f8;--chrome-linea:#c8d6e4}</style><div class="exe-text"><div class="marco marco-teoria"><p class="marco-titulo">Cómo resolver las vigas</p>
-<p>Empieza con el ejemplo 1 completo. Continúa con el problema PAU 2, siguiendo la guía de DSL, reacciones, cortes y valores de borde. Termina resolviendo el problema PAU 5 y comprueba después tu resultado con el que aparece al final de la colección.</p>
-<ul>
-<li>Calcula las reacciones del ejemplo 1 y resuelve el apartado 2a de la colección.</li>
-<li>Completa los diagramas del ejemplo 1 y resuelve el problema 5 de la colección.</li>
-<li>Resuelve los problemas 2 y 7 de la colección.</li>
-<li>Resuelve el problema 4 de la colección sin mirar antes su resultado, y revisa después los errores con la hoja-resumen.</li>
-</ul>
-<p><a download="coleccion_estructuras_con_resultados.pdf" href="../content/resources/coleccion_estructuras_con_resultados.pdf" target="_blank">Abrir problemas seleccionados</a></p>
+<p>Empieza con el <strong>ejemplo 1</strong> completo. Después resuelve los <strong>ejercicios 2 a 6 (PAU)</strong> de esta página siguiendo los pasos del apartado 4.4: diagrama de sólido libre, reacciones, cortes y diagramas. Intenta cada uno antes de abrir su resultado.</p>
+<p>Esos cinco ejercicios también están en la colección de problemas, con otro número: el 2 de esta página es el problema 2 de la colección; el 3, el 4; el 4, el 5; el 5, el 7; y el 6, el 9. La colección tiene además otros problemas para practicar.</p>
+<p><a download="coleccion_estructuras_con_resultados.pdf" href="../content/resources/coleccion_estructuras_con_resultados.pdf" target="_blank">Abrir la colección de problemas</a></p>
 
 <p>Resuelve también los problemas que se indiquen en clase.</p>
 </div>
@@ -61,7 +57,7 @@
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img style="width:100%;max-width:502px" alt="Viga de luz L sobre un apoyo fijo y otro móvil, con una carga puntual F en el centro." class="img-fluid figure-img" src="../content/resources/diagrama_viga_simple.png"/></p>
-<figcaption>Diagrama de sólido libre de una viga</figcaption>
+<figcaption>Viga biapoyada con una carga puntual (su diagrama de sólido libre sustituye los apoyos por las reacciones, como en el ejemplo 1)</figcaption>
 </figure>
 </div>
 <p>Dado que consideramos que la viga es bidimensional, <strong>para que una viga esté en equilibrio se tiene que cumplir:</strong></p>
@@ -148,11 +144,12 @@
 </div>
 </section>
 </section>
+<div class="marco marco-nota"><p class="marco-titulo">¿Horario o antihorario? No son dos criterios en conflicto</p><p>Para <strong>calcular</strong> <span class="math inline">\(V(x)\)</span> y <span class="math inline">\(M(x)\)</span> sumas lo que hay a la izquierda del corte: fuerzas hacia arriba (+) y momentos horarios (+). El esfuerzo que <strong>dibujas</strong> en la cara del corte es el que <strong>equilibra</strong> esa suma, y por eso en las figuras <span class="math inline">\(V\)</span> apunta hacia abajo y <span class="math inline">\(M\)</span> gira en sentido antihorario. Con el axil pasa lo mismo: sumas las fuerzas hacia la izquierda y dibujas <span class="math inline">\(N\)</span> hacia fuera. Son la suma y el esfuerzo que la equilibra, no dos convenios distintos.</p></div>
 <p>En la cara del corte, los esfuerzos positivos se dibujan como en las figuras: sobre el trozo izquierdo, <span class="math inline">\(N\)</span> hacia fuera, <span class="math inline">\(V\)</span> hacia abajo y <span class="math inline">\(M\)</span> en sentido antihorario; sobre el trozo derecho, al revés. En los enunciados de la PAU el cortante se escribe <span class="math inline">\(C(x)\)</span>; es lo mismo que <span class="math inline">\(V(x)\)</span>.</p>
 <div class="marco marco-actividad"><p class="marco-titulo">Microcomprobación 2 - Corte y convenio de signos</p>
 <ol>
 <li>Si cortas por x = 2 m, ¿incluyes una carga situada en x = 3 m?</li>
-<li>En la parte izquierda, una fuerza vertical hacia arriba produce V positivo o negativo con este convenio?</li>
+<li>¿En la parte izquierda, una fuerza vertical hacia arriba produce V positivo o negativo con este convenio?</li>
 <li>Si una reacción calculada sale negativa, ¿debes cambiar la ecuación?</li>
 </ol>
 <details><summary>Comprobar y leer la retroalimentación</summary><p><strong>1.</strong> No: el corte aún no la ha atravesado. <strong>2.</strong> V positivo. <strong>3.</strong> No: mantén la ecuación y dibuja después la reacción en el sentido contrario al supuesto. Cambiar el convenio para evitar un signo negativo rompe la coherencia.</p></details>
@@ -221,14 +218,6 @@
 </div>
 </section>
 <div class="exe-fx exe-tabs">
-<div class="marco marco-actividad"><p class="marco-titulo">Microcomprobación 3 - Lectura de diagramas V/M</p>
-<ol>
-<li>En un tramo sin carga repartida, ¿qué forma tienen V y M?</li>
-<li>¿Qué indica un salto vertical en V?</li>
-<li>¿Dónde buscarías primero un máximo de M?</li>
-</ol>
-<details><summary>Comprobar y leer la retroalimentación</summary><p><strong>1.</strong> V es constante y M es lineal. <strong>2.</strong> Una carga puntual o una reacción; el salto tiene su valor con signo. <strong>3.</strong> Donde V se anula o cambia de signo, sin olvidar extremos y puntos singulares.</p></details>
-</div>
 <h2>Ejemplo 1: resolución completa</h2>
 <section class="level2" data-number="4.5" id="ejemplo-1-viga-con-carga-puntual">
 <h3 class="" data-number="4.5"><span class="header-section-number">4.5</span> Ejemplo 1: Viga con carga puntual</h3>
@@ -249,27 +238,27 @@
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img alt="La misma viga con las reacciones dibujadas: R_AX y R_AY en A y R_BY en B." class="img-fluid figure-img" src="../content/resources/ejemploViga1-1.png" style="width:100%;max-width:556px"/></p>
-<figcaption>Diagrama de cuerpo libre y reacciones</figcaption>
+<figcaption>Diagrama de sólido libre y reacciones</figcaption>
 </figure>
 </div>
 <p>Aplicando las condiciones de equilibrio estático:</p>
 <p><strong>1. Equilibrio Horizontal (<span class="math inline">\(\sum F_{x}=0\)</span>)</strong> <span class="math display">\[R_{AX}=0\]</span></p>
 <p><strong>2. Equilibrio Vertical (<span class="math inline">\(\sum F_{y}=0\)</span>)</strong> Considerando positivas las fuerzas hacia arriba: <span class="math display">\[R_{AY} - P + R_{BY} = 0\]</span></p>
 <p><strong>3. Equilibrio de Momentos (<span class="math inline">\(\sum M_{A}=0\)</span>)</strong> Tomamos momentos respecto al punto A para eliminar incógnitas (<span class="math inline">\(R_{AX}\)</span> y <span class="math inline">\(R_{AY}\)</span>). Criterio: antihorario positivo. <span class="math display">\[-P \cdot 1 + R_{BY} \cdot (4+1) = 0\]</span></p>
-<p>Sustituyendo los datos (<span class="math inline">\(P = 15000 \text{ N}\)</span>):</p>
+<p>Sustituyendo los datos (<span class="math inline">\(P = 15\,000 \text{ N}\)</span>):</p>
 <p><span class="math display">\[
 \begin{cases}
 R_{AX} = 0 \\
-R_{AY} - 15000 + R_{BY} = 0 \\
--15000 + 5 \cdot R_{BY} = 0
+R_{AY} - 15\,000 + R_{BY} = 0 \\
+-15\,000 + 5 \cdot R_{BY} = 0
 \end{cases}
 \]</span></p>
 <p>Resolviendo el sistema:</p>
 <p><span class="math display">\[
 \begin{aligned}
 R_{AX} &amp;= 0 \text{ N} \\
-R_{BY} &amp;= \frac{15000}{5} = 3000 \text{ N} = \mathbf{3 \text{ kN}} \\
-R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
+R_{BY} &amp;= \frac{15\,000}{5} = 3000 \text{ N} = \mathbf{3 \text{ kN}} \\
+R_{AY} &amp;= 15\,000 - 3000 = 12\,000 \text{ N} = \mathbf{12 \text{ kN}}
 \end{aligned}
 \]</span></p>
 </section>
@@ -331,6 +320,14 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 <figcaption>Diagrama de Momentos Flectores</figcaption>
 </figure>
 </div>
+<div class="marco marco-actividad"><p class="marco-titulo">Microcomprobación 3 - Lectura de diagramas V/M</p>
+<ol>
+<li>En un tramo sin carga repartida, ¿qué forma tienen V y M?</li>
+<li>¿Qué indica un salto vertical en V?</li>
+<li>¿Dónde buscarías primero un máximo de M?</li>
+</ol>
+<details><summary>Comprobar y leer la retroalimentación</summary><p><strong>1.</strong> V es constante y M es lineal. <strong>2.</strong> Una carga puntual o una reacción; el salto tiene su valor con signo. <strong>3.</strong> Donde V se anula o cambia de signo, sin olvidar extremos y puntos singulares.</p></details>
+</div>
 <div class="bloque bloque-actividad"><p class="marco-titulo">Ejercicios propuestos</p>
 <p><strong>1.</strong> Elabora los diagramas de momentos flectores y de esfuerzos cortantes correspondientes a la viga de la figura:</p>
 <div class="quarto-figure quarto-figure-center">
@@ -339,6 +336,7 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 <figcaption>Ejercicio 1</figcaption>
 </figure>
 </div>
+<details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>Reacciones:</em> <span class="math inline">\(R_{Ay} = 5 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 10 \text{ kN}\)</span>.</p>
 <p><em>Solución (partiendo del extremo izquierdo de la viga):</em></p>
 <ul>
 <li><strong>Momentos flectores:</strong>
@@ -354,6 +352,7 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 <li><span class="math inline">\(9 \leq x \leq 10 \text{ m} \rightarrow V_{x3} = 10 \text{ kN}\)</span></li>
 </ul></li>
 </ul>
+</details>
 <hr/>
 <p><strong>2 (PAU).</strong> Se requiere analizar la viga presentada en la figura adjunta:</p>
 <div class="quarto-figure quarto-figure-center">
@@ -364,8 +363,8 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 </div>
 <p>Considerando los datos proporcionados, calcular:</p>
 <ol type="a">
-<li>Las reacciones en ambos apoyos en condiciones de equilibrio estático. <em>(Sol: <span class="math inline">\(R_{Ax} = 0 \text{ N}\)</span>; <span class="math inline">\(R_{Ay} = 12 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 4 \text{ kN}\)</span>)</em></li>
-<li>Las ecuaciones de fuerzas cortantes y momentos flectores en cada tramo de la viga en función de la coordenada “x”. <em>(Sol: Para <span class="math inline">\(0 \leq x \leq 1,5\text{m} \rightarrow V(x) = 12 \text{ kN}, M(x) = 12x \text{ kN}\cdot\text{m}\)</span>; Para <span class="math inline">\(1,5 \leq x \leq 6\text{m} \rightarrow V(x) = -4 \text{ kN}, M(x) = -4x + 24 \text{ kN}\cdot\text{m}\)</span>)</em></li>
+<li>Las reacciones en ambos apoyos en condiciones de equilibrio estático. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(R_{Ax} = 0 \text{ N}\)</span>; <span class="math inline">\(R_{Ay} = 12 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 4 \text{ kN}\)</span>)</p></details></li>
+<li>Las ecuaciones de fuerzas cortantes y momentos flectores en cada tramo de la viga en función de la coordenada “x”. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> Para <span class="math inline">\(0 \leq x \leq 1,5\text{m} \rightarrow V(x) = 12 \text{ kN}, M(x) = 12x \text{ kN}\cdot\text{m}\)</span>; Para <span class="math inline">\(1,5 \leq x \leq 6\text{m} \rightarrow V(x) = -4 \text{ kN}, M(x) = -4x + 24 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
 <li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga.</li>
 </ol>
 <hr/>
@@ -378,15 +377,15 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 </div>
 <p>Considerando los datos proporcionados, analizar la estructura calculando:</p>
 <ol type="a">
-<li>Las reacciones en ambos apoyos en condiciones de equilibrio estático. <em>(Sol: <span class="math inline">\(R_{Ax} = 0 \text{ kN}\)</span>; <span class="math inline">\(R_{Ay} = 3,5 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 2,5 \text{ kN}\)</span>)</em></li>
-<li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga. <em>(Sol: <span class="math inline">\(0 \leq x \leq 1 \rightarrow V=3,5, M=3,5x\)</span>; <span class="math inline">\(1 \leq x \leq 4 \rightarrow V=-1,5, M=-1,5x+5\)</span>; <span class="math inline">\(4 \leq x \leq 5 \rightarrow V=1, M=x-5\)</span>)</em></li>
-<li>Obtener el momento flector máximo. <em>(Sol: <span class="math inline">\(M_{max}(1 \text{ m}) = 3,5 \text{ kN}\cdot\text{m}\)</span>)</em></li>
+<li>Las reacciones en ambos apoyos en condiciones de equilibrio estático. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(R_{Ax} = 0 \text{ kN}\)</span>; <span class="math inline">\(R_{Ay} = 3,5 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 2,5 \text{ kN}\)</span>)</p></details></li>
+<li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(0 \leq x \leq 1 \rightarrow V = 3,5 \text{ kN},\ M = 3,5x \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(1 \leq x \leq 4 \rightarrow V = -1,5 \text{ kN},\ M = -1,5x + 5 \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(4 \leq x \leq 5 \rightarrow V = 1 \text{ kN},\ M = x - 5 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
+<li>Obtener el momento flector máximo. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(M_{max}(1 \text{ m}) = 3,5 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
 </ol>
 <hr/>
 <p><strong>4 (PAU).</strong> Se requiere analizar una viga de 5 m con su extremo derecho (punto B) empotrado en una pared. Sobre el extremo izquierdo (punto A) actúa una fuerza peso de 3 kN, y a 2 m del empotramiento se localiza otra fuerza peso de 2 kN. Se pide:</p>
 <ol type="a">
-<li>Calcular el valor de las reacciones que se producen en el empotramiento (punto B) en condiciones de equilibrio estático. <em>(Sol: <span class="math inline">\(R_{Bx} = 0 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 5 \text{ kN}\)</span>; <span class="math inline">\(M_{B} = - 19 \text{ kN}\cdot\text{m}\)</span>)</em></li>
-<li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga en función de x. <em>(Sol: <span class="math inline">\(0 \leq x \leq 3 \rightarrow V=-3, M=-3x\)</span>; <span class="math inline">\(3 \leq x \leq 5 \rightarrow V=-5, M=-5x+6\)</span>)</em></li>
+<li>Calcular el valor de las reacciones que se producen en el empotramiento (punto B) en condiciones de equilibrio estático. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(R_{Bx} = 0 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 5 \text{ kN}\)</span>; <span class="math inline">\(M_{B} = - 19 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
+<li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga en función de x. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(0 \leq x \leq 3 \rightarrow V = -3 \text{ kN},\ M = -3x \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(3 \leq x \leq 5 \rightarrow V = -5 \text{ kN},\ M = -5x + 6 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
 </ol>
 <hr/>
 <p><strong>5 (PAU).</strong> Para evitar inundaciones con las crecidas, se ha canalizado el río Guadalquivir a su paso por Sevilla en varios tramos, y la expansión de la ciudad hace necesario construir un nuevo puente sobre el canal de 46 m de ancho. Se estudia la opción de construir el puente con vigas de hormigón armado tipo Doble T como las de la figura, que pueden alcanzar hasta los 53 m de largo.</p>
@@ -398,23 +397,24 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 </div>
 <p>Tras el estudio del terreno, se decide usar una viga de 50 m de largo apoyada en un extremo en un soporte fijo y el otro en un apoyo móvil o de rodillo. El puente debe soportar el paso de vehículos pesados, por lo que se diseñará para una masa máxima de vehículos de 65 toneladas. La masa de la viga es 110,5 toneladas. Colabora en el diseño del puente resolviendo las siguientes cuestiones.</p>
 <ol type="a">
-<li>Dibujar el diagrama de sólido libre del puente cuando el vehículo pesado haya recorrido 25 m del puente desde el extremo fijo, y calcular el valor de las reacciones en ambos apoyos en condiciones de equilibrio estático. <em>(Sol: <span class="math inline">\(R_{Ax} = 0\)</span>; <span class="math inline">\(R_{Ay} = 861 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 861 \text{ kN}\)</span>)</em></li>
-<li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga, y determinar el momento flector máximo que debe soportar la viga cuando el camión esté en esa posición. <em>(Sol: <span class="math inline">\(0 \leq x \leq 25 \rightarrow V=861, M=861x\)</span>; <span class="math inline">\(25 \leq x \leq 50 \rightarrow V=-861, M=-861x + 43050\)</span>; <span class="math inline">\(M_{max} = 21525 \text{ kN}\cdot\text{m}\)</span>)</em></li>
+<li>Dibujar el diagrama de sólido libre del puente cuando el vehículo pesado haya recorrido 25 m del puente desde el extremo fijo, y calcular el valor de las reacciones en ambos apoyos en condiciones de equilibrio estático. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(R_{Ax} = 0\)</span>; <span class="math inline">\(R_{Ay} = 860,83 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 860,83 \text{ kN}\)</span>)</p></details></li>
+<li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga, y determinar el momento flector máximo que debe soportar la viga cuando el camión esté en esa posición. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(0 \leq x \leq 25 \rightarrow V = 860,83 \text{ kN},\ M = 860,83x \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(25 \leq x \leq 50 \rightarrow V = -860,83 \text{ kN},\ M = -860,83x + 43\,041,4 \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(M_{max} = 21\,520,69 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
 </ol>
 <p><em>(NOTA: este ejercicio está planteado para considerar el peso de la viga como una carga puntual aplicada en su centro de masas, no como una distribución continua de carga).</em></p>
 <hr/>
 <p><strong>6 (PAU).</strong> El estudio de arquitectura Andalusí está desarrollando el proyecto de un bloque de viviendas en primera línea de playa en Almería. Una de las viviendas del ático dispone de una terraza voladiza de 4 m de longitud que sobresale desde la fachada principal. La terraza se modela como una viga con un extremo empotrado en la fachada y el otro extremo en voladizo.</p>
 <p>Teniendo en cuenta el tamaño total de la terraza, se estima que durante una fiesta puede albergar un grupo de personas con un peso total de 8,5 kN. El peso de la losa de hormigón de la terraza es de 16,8 kN.</p>
 <ol type="a">
-<li>Dibujar el diagrama de cuerpo libre de la terraza y calcular las reacciones considerando la fuerza peso del grupo de personas como una carga puntual aplicada en el centro. <em>(Sol: <span class="math inline">\(R_{Ax} = 0 \text{ kN}\)</span>; <span class="math inline">\(R_{Ay} = 25,3 \text{ kN}\)</span>; <span class="math inline">\(M_{A} = 50,6 \text{ kN}\cdot\text{m}\)</span>)</em></li>
-<li>Representar los diagramas de esfuerzos cortantes y momentos flectores resultantes. <em>(Sol: <span class="math inline">\(0 \leq x \leq 2 \rightarrow V=25,3, M=25,3x - 50,6\)</span>; <span class="math inline">\(2 \leq x \leq 4 \rightarrow V=0, M=0\)</span>)</em></li>
-<li>Determinar el valor del momento flector máximo que soportará la terraza y en qué posición se encuentra. <em>(Sol: <span class="math inline">\(|M|_{max} = 50,6 \text{ kN}\cdot\text{m}\)</span>, es decir, <span class="math inline">\(M = -50,6 \text{ kN}\cdot\text{m}\)</span>, en <span class="math inline">\(x = 0\)</span>)</em></li>
+<li>Dibujar el diagrama de sólido libre de la terraza y calcular las reacciones considerando ambos pesos (el del grupo de personas y el de la losa) como cargas puntuales aplicadas en el centro de la terraza. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(R_{Ax} = 0 \text{ kN}\)</span>; <span class="math inline">\(R_{Ay} = 25,3 \text{ kN}\)</span>; <span class="math inline">\(M_{A} = 50,6 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
+<li>Representar los diagramas de esfuerzos cortantes y momentos flectores resultantes. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(0 \leq x \leq 2 \rightarrow V = 25,3 \text{ kN},\ M = 25,3x - 50,6 \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(2 \leq x \leq 4 \rightarrow V=0, M=0\)</span>)</p></details></li>
+<li>Determinar el valor del momento flector máximo que soportará la terraza y en qué posición se encuentra. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(|M|_{max} = 50,6 \text{ kN}\cdot\text{m}\)</span>, es decir, <span class="math inline">\(M = -50,6 \text{ kN}\cdot\text{m}\)</span>, en <span class="math inline">\(x = 0\)</span>)</p></details></li>
 </ol>
 </div>
 <hr/>
 </section>
 </section>
-<h2>Carga uniformemente repartida</h2>
+<h2>Carga repartida (ampliación)</h2>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Las cargas repartidas no entran en el examen de esta unidad salvo que se diga lo contrario en clase.</p></div>
 <section class="level2" data-number="4.6" id="ejemplo-2-viga-con-carga-distribuida">
 <h3 class="" data-number="4.6"><span class="header-section-number">4.6</span> Ejemplo resuelto: viga con carga distribuida</h3>
 <div class="marco marco-nota"><p>Una carga repartida se sustituye por su resultante antes de calcular las reacciones.</p></div>
@@ -435,7 +435,7 @@ R_{AY} &amp;= 15000 - 3000 = 12000 \text{ N} = \mathbf{12 \text{ kN}}
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img alt="La misma viga con las reacciones dibujadas: R_AX y R_AY en A y R_BY en B." class="img-fluid figure-img" src="../content/resources/ejemploViga2-1.png" style="width:100%;max-width:576px"/></p>
-<figcaption>Diagrama de cuerpo libre y reacciones</figcaption>
+<figcaption>Diagrama de sólido libre y reacciones</figcaption>
 </figure>
 </div>
 <p>Aplicando las condiciones de equilibrio estático:</p>
@@ -578,7 +578,8 @@ R_{AY} &amp;= 15 - 5,25 = \mathbf{9,75 \text{ kN}}
 <hr/>
 </section>
 </section>
-<h2>Voladizo con carga repartida</h2>
+<h2>Voladizo con carga repartida (ampliación)</h2>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Las cargas repartidas no entran en el examen de esta unidad salvo que se diga lo contrario en clase.</p></div>
 <section class="level2" data-number="4.7" id="ejemplo-3-viga-en-voladizo-con-carga-uniformemente-repartida">
 <h3 class="" data-number="4.7"><span class="header-section-number">4.7</span> Ejemplo resuelto: voladizo con carga uniformemente repartida</h3>
 <div class="marco marco-nota"><p>Una carga repartida se sustituye por su resultante antes de calcular las reacciones.</p></div>
@@ -701,7 +702,7 @@ M_{A} &amp;= 60 \cdot \frac{3^2}{2} = \mathbf{270 \text{ kN}\cdot\text{m}}
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
-<div id="idevice-1791654505376-w3s5e5add" class="idevice_node trueorfalse" data-idevice-path="../idevices/trueorfalse/" data-idevice-type="trueorfalse" data-idevice-component-type="json" data-idevice-json-data="{&quot;id&quot;:&quot;idevice-1791657140367-ozlf1qaqz&quot;,&quot;typeGame&quot;:&quot;TrueOrFalse&quot;,&quot;eXeGameInstructions&quot;:&quot;&lt;p&gt;Decide si cada afirmación sobre el criterio de signos y la lectura de diagramas es verdadera o falsa.&lt;/p&gt;&quot;,&quot;eXeIdeviceTextAfter&quot;:&quot;&quot;,&quot;msgs&quot;:{&quot;msgStartGame&quot;:&quot;Pulsa aquí para empezar&quot;,&quot;msgTime&quot;:&quot;Tiempo por pregunta&quot;,&quot;msgNoImage&quot;:&quot;Pregunta sin imágenes&quot;,&quot;msgScoreScorm&quot;:&quot;La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.&quot;,&quot;msgEndGameScore&quot;:&quot;Comience la partida antes de guardar la puntuación.&quot;,&quot;msgOnlySaveScore&quot;:&quot;¡Solo puede guardar la puntuación una vez!&quot;,&quot;msgOnlySave&quot;:&quot;Solo puede guardar una vez&quot;,&quot;msgYouScore&quot;:&quot;Su puntuación&quot;,&quot;msgAuthor&quot;:&quot;Autoría&quot;,&quot;msgOnlySaveAuto&quot;:&quot;Su puntuación se guardará después de cada pregunta. Solo puede jugar una vez.&quot;,&quot;msgSaveAuto&quot;:&quot;Su puntuación se guardará automáticamente después de cada pregunta.&quot;,&quot;msgSeveralScore&quot;:&quot;Puede guardar la puntuación tantas veces como quiera&quot;,&quot;msgYouLastScore&quot;:&quot;La última puntuación guardada es&quot;,&quot;msgActityComply&quot;:&quot;Ya ha realizado esta actividad.&quot;,&quot;msgPlaySeveralTimes&quot;:&quot;Puede realizar esta actividad cuantas veces quiera&quot;,&quot;msgUncompletedActivity&quot;:&quot;Actividad no completada&quot;,&quot;msgSuccessfulActivity&quot;:&quot;Actividad superada. Puntuación: %s&quot;,&quot;msgUnsuccessfulActivity&quot;:&quot;Actividad no superada. Puntuación: %s&quot;,&quot;msgTypeGame&quot;:&quot;Verdadero o falso&quot;,&quot;msgFeedback&quot;:&quot;Retroalimentación&quot;,&quot;msgSuggestion&quot;:&quot;Sugerencia&quot;,&quot;msgSolution&quot;:&quot;Solución&quot;,&quot;msgQuestion&quot;:&quot;Pregunta&quot;,&quot;msgTrue&quot;:&quot;Verdadero&quot;,&quot;msgFalse&quot;:&quot;Falso&quot;,&quot;msgOk&quot;:&quot;Correcto&quot;,&quot;msgKO&quot;:&quot;Incorrecto&quot;,&quot;msgShow&quot;:&quot;Mostrar&quot;,&quot;msgHide&quot;:&quot;Ocultar&quot;,&quot;msgCheck&quot;:&quot;Comprobar&quot;,&quot;msgReboot&quot;:&quot;¡Prueba otra vez!&quot;,&quot;msgScore&quot;:&quot;Puntuación&quot;,&quot;msgWeight&quot;:&quot;Peso&quot;,&quot;msgNext&quot;:&quot;Siguiente&quot;,&quot;msgPrevious&quot;:&quot;Anterior&quot;},&quot;questionsRandom&quot;:false,&quot;percentageQuestions&quot;:100,&quot;isTest&quot;:false,&quot;time&quot;:0,&quot;questionsGame&quot;:[{&quot;question&quot;:&quot;&lt;p&gt;Si cortas la viga por x = 2 m, una carga situada en x = 3 m entra en las sumas del trozo izquierdo.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: el corte aún no la ha atravesado, así que queda en el trozo derecho.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Mira qué cargas quedan a la izquierda de la sección.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;Una fuerza vertical hacia arriba situada a la izquierda del corte produce un cortante positivo.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero: V(x) suma las fuerzas a la izquierda de la sección y cuenta como positivas las dirigidas hacia arriba.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Repasa el criterio del esfuerzo cortante en el apartado 4.3.1.&lt;/p&gt;&quot;,&quot;solution&quot;:1},{&quot;question&quot;:&quot;&lt;p&gt;El criterio de signos de las ecuaciones de equilibrio (momentos antihorarios positivos) es el mismo que el de los esfuerzos internos.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: el de 4.1 solo sirve para calcular las reacciones; para M(x) son positivos los momentos horarios de las cargas situadas a la izquierda de la sección.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Compara los apartados 4.1 y 4.3.1.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;Con momento flector positivo, las fibras superiores de la viga trabajan a tracción.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: con momento positivo la viga queda cóncava hacia arriba; las fibras superiores se acortan (compresión) y las inferiores se alargan (tracción).&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Piensa en una viga apoyada en sus dos extremos con una carga hacia abajo.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;Si una reacción calculada sale negativa, hay que cambiar el convenio de signos y repetir la ecuación.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: mantén la ecuación y dibuja después la reacción en el sentido contrario al supuesto. Cambiar el convenio rompe la coherencia.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Un signo negativo informa del sentido, no de un error.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;En un tramo sin carga repartida, V es constante y M varía linealmente.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Fíjate en el tramo C-B del ejemplo 1.&lt;/p&gt;&quot;,&quot;solution&quot;:1},{&quot;question&quot;:&quot;&lt;p&gt;Un salto vertical en el diagrama de cortantes indica una carga puntual o una reacción.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero: el salto tiene el valor de esa fuerza, con su signo.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Mira qué ocurre en x = 1 m en el ejemplo 1.&lt;/p&gt;&quot;,&quot;solution&quot;:1},{&quot;question&quot;:&quot;&lt;p&gt;El momento flector máximo se busca primero donde el cortante se anula o cambia de signo.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero, sin olvidar los extremos y los puntos singulares.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Compara los diagramas del ejemplo 2 en x = 3,95 m.&lt;/p&gt;&quot;,&quot;solution&quot;:1}],&quot;isScorm&quot;:0,&quot;textButtonScorm&quot;:&quot;Guardar la puntuación&quot;,&quot;repeatActivity&quot;:true,&quot;weighted&quot;:100,&quot;evaluation&quot;:false,&quot;evaluationID&quot;:&quot;&quot;,&quot;showSlider&quot;:false,&quot;ideviceId&quot;:&quot;idevice-1785313017315-5i36ev3um&quot;}" data-idevice-template="trueorfalse.html">
+<div id="idevice-1791654505376-w3s5e5add" class="idevice_node trueorfalse" data-idevice-path="../idevices/trueorfalse/" data-idevice-type="trueorfalse" data-idevice-component-type="json" data-idevice-json-data="{&quot;id&quot;:&quot;idevice-1791657140367-ozlf1qaqz&quot;,&quot;typeGame&quot;:&quot;TrueOrFalse&quot;,&quot;eXeGameInstructions&quot;:&quot;&lt;p&gt;Decide si cada afirmación sobre el criterio de signos y la lectura de diagramas es verdadera o falsa.&lt;/p&gt;&quot;,&quot;eXeIdeviceTextAfter&quot;:&quot;&quot;,&quot;msgs&quot;:{&quot;msgStartGame&quot;:&quot;Pulsa aquí para empezar&quot;,&quot;msgTime&quot;:&quot;Tiempo por pregunta&quot;,&quot;msgNoImage&quot;:&quot;Pregunta sin imágenes&quot;,&quot;msgScoreScorm&quot;:&quot;La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.&quot;,&quot;msgEndGameScore&quot;:&quot;Comience la partida antes de guardar la puntuación.&quot;,&quot;msgOnlySaveScore&quot;:&quot;¡Solo puede guardar la puntuación una vez!&quot;,&quot;msgOnlySave&quot;:&quot;Solo puede guardar una vez&quot;,&quot;msgYouScore&quot;:&quot;Su puntuación&quot;,&quot;msgAuthor&quot;:&quot;Autoría&quot;,&quot;msgOnlySaveAuto&quot;:&quot;Su puntuación se guardará después de cada pregunta. Solo puede jugar una vez.&quot;,&quot;msgSaveAuto&quot;:&quot;Su puntuación se guardará automáticamente después de cada pregunta.&quot;,&quot;msgSeveralScore&quot;:&quot;Puede guardar la puntuación tantas veces como quiera&quot;,&quot;msgYouLastScore&quot;:&quot;La última puntuación guardada es&quot;,&quot;msgActityComply&quot;:&quot;Ya ha realizado esta actividad.&quot;,&quot;msgPlaySeveralTimes&quot;:&quot;Puede realizar esta actividad cuantas veces quiera&quot;,&quot;msgUncompletedActivity&quot;:&quot;Actividad no completada&quot;,&quot;msgSuccessfulActivity&quot;:&quot;Actividad superada. Puntuación: %s&quot;,&quot;msgUnsuccessfulActivity&quot;:&quot;Actividad no superada. Puntuación: %s&quot;,&quot;msgTypeGame&quot;:&quot;Verdadero o falso&quot;,&quot;msgFeedback&quot;:&quot;Retroalimentación&quot;,&quot;msgSuggestion&quot;:&quot;Sugerencia&quot;,&quot;msgSolution&quot;:&quot;Solución&quot;,&quot;msgQuestion&quot;:&quot;Pregunta&quot;,&quot;msgTrue&quot;:&quot;Verdadero&quot;,&quot;msgFalse&quot;:&quot;Falso&quot;,&quot;msgOk&quot;:&quot;Correcto&quot;,&quot;msgKO&quot;:&quot;Incorrecto&quot;,&quot;msgShow&quot;:&quot;Mostrar&quot;,&quot;msgHide&quot;:&quot;Ocultar&quot;,&quot;msgCheck&quot;:&quot;Comprobar&quot;,&quot;msgReboot&quot;:&quot;¡Prueba otra vez!&quot;,&quot;msgScore&quot;:&quot;Puntuación&quot;,&quot;msgWeight&quot;:&quot;Peso&quot;,&quot;msgNext&quot;:&quot;Siguiente&quot;,&quot;msgPrevious&quot;:&quot;Anterior&quot;},&quot;questionsRandom&quot;:false,&quot;percentageQuestions&quot;:100,&quot;isTest&quot;:false,&quot;time&quot;:0,&quot;questionsGame&quot;:[{&quot;question&quot;:&quot;&lt;p&gt;Si cortas la viga por x = 2 m, una carga situada en x = 3 m entra en las sumas del trozo izquierdo.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: el corte aún no la ha atravesado, así que queda en el trozo derecho.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Mira qué cargas quedan a la izquierda de la sección.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;Una fuerza vertical hacia arriba situada a la izquierda del corte produce un cortante positivo.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero: V(x) suma las fuerzas a la izquierda de la sección y cuenta como positivas las dirigidas hacia arriba.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Repasa el criterio del esfuerzo cortante en el apartado 4.3.1.&lt;/p&gt;&quot;,&quot;solution&quot;:1},{&quot;question&quot;:&quot;&lt;p&gt;El criterio de signos de las ecuaciones de equilibrio (momentos antihorarios positivos) es el mismo que el de los esfuerzos internos.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: el de 4.1 solo sirve para calcular las reacciones; para M(x) son positivos los momentos horarios de las cargas situadas a la izquierda de la sección.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Compara los apartados 4.1 y 4.3.1.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;Con momento flector positivo, las fibras superiores de la viga trabajan a tracción.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: con momento positivo la viga queda cóncava hacia arriba; las fibras superiores se acortan (compresión) y las inferiores se alargan (tracción).&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Piensa en una viga apoyada en sus dos extremos con una carga hacia abajo.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;Si una reacción calculada sale negativa, hay que cambiar el convenio de signos y repetir la ecuación.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Falso: mantén la ecuación y dibuja después la reacción en el sentido contrario al supuesto. Cambiar el convenio rompe la coherencia.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Un signo negativo informa del sentido, no de un error.&lt;/p&gt;&quot;,&quot;solution&quot;:0},{&quot;question&quot;:&quot;&lt;p&gt;En un tramo sin carga repartida, V es constante y M varía linealmente.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Fíjate en el tramo C-B del ejemplo 1.&lt;/p&gt;&quot;,&quot;solution&quot;:1},{&quot;question&quot;:&quot;&lt;p&gt;Un salto vertical en el diagrama de cortantes indica una carga puntual o una reacción.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero: el salto tiene el valor de esa fuerza, con su signo.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Mira qué ocurre en x = 1 m en el ejemplo 1.&lt;/p&gt;&quot;,&quot;solution&quot;:1},{&quot;question&quot;:&quot;&lt;p&gt;El momento flector máximo se busca primero donde el cortante se anula o cambia de signo.&lt;/p&gt;&quot;,&quot;feedback&quot;:&quot;&lt;p&gt;Verdadero, sin olvidar los extremos y los puntos singulares.&lt;/p&gt;&quot;,&quot;suggestion&quot;:&quot;&lt;p&gt;Mira dónde cambia de signo V en el ejemplo 1 (x = 1 m) y qué valor tiene M en ese punto.&lt;/p&gt;&quot;,&quot;solution&quot;:1}],&quot;isScorm&quot;:0,&quot;textButtonScorm&quot;:&quot;Guardar la puntuación&quot;,&quot;repeatActivity&quot;:true,&quot;weighted&quot;:100,&quot;evaluation&quot;:false,&quot;evaluationID&quot;:&quot;&quot;,&quot;showSlider&quot;:false,&quot;ideviceId&quot;:&quot;idevice-1785313017315-5i36ev3um&quot;}" data-idevice-template="trueorfalse.html">
 <div class="exe-trueorfalse-container">
   
     <div class="game-evaluation-ids js-hidden" data-id="idevice-1791654505376-w3s5e5add" data-evaluationb="false" data-evaluationid=""></div>

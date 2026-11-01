@@ -2,8 +2,9 @@
 <html lang="es" id="exe-20260825115631PAGE05">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>Cerchas | Estructuras</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Estructuras">
@@ -48,6 +49,7 @@
 <figcaption>Cercha</figcaption>
 </figure>
 </div>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Las cerchas no entran en el examen de esta unidad salvo que se diga lo contrario en clase.</p></div>
 <div class="marco marco-teoria"><p class="marco-titulo">Cerchas</p><p>Una cercha transmite las cargas mediante barras unidas en nudos. En esta página aprenderás a calcular sus reacciones y los esfuerzos de sus barras.</p></div>
 <p>Las <strong>estructuras de barras articuladas</strong> se utilizan en grúas, torres, puentes, etc. En la modelización de estas estructuras supondremos que son <strong>bidimensionales</strong>, como hemos hecho con las vigas.</p>
 <p>También supondremos que:</p>
@@ -138,7 +140,7 @@
 </section>
 <section class="level3 unnumbered" id="diagrama-de-fuerzas-y-reacciones">
 <h3 class="unnumbered">1. Diagrama de fuerzas y Reacciones</h3>
-<p>Construimos el diagrama de cuerpo libre global:</p>
+<p>Construimos el diagrama de sólido libre global:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img alt="La misma cercha con las reacciones: R_Ay y R_Ax en A y R_Bx en B, y las cargas F_C y F_D." class="img-fluid figure-img" src="../content/resources/ejemploNudos1-2.png" style="width:100%;max-width:267px"/></p>
@@ -246,11 +248,11 @@ T_{AD} = \frac{T_{CD}}{\cos\theta} = \frac{400}{\cos 45^\circ} = \mathbf{565,69\
 <figcaption>Corte de la sección</figcaption>
 </figure>
 </div>
-<p>Cogemos el lado izquierdo del corte, realizamos el diagrama de cuerpo libre y dibujamos las tensiones de las barras. Escogemos todas las tensiones como de tracción, es decir, salen del nudo. Si luego nos salen negativas, será que en realidad son de compresión:</p>
+<p>Cogemos el lado izquierdo del corte, realizamos el diagrama de sólido libre y dibujamos las tensiones de las barras. Escogemos todas las tensiones como de tracción, es decir, salen del nudo. Si luego nos salen negativas, será que en realidad son de compresión:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img alt="Parte izquierda tras el corte: R_Ay = 333 N, F_C = 400 N y los esfuerzos de las barras cortadas T_DF, T_DE y T_CE en tracción; α es el ángulo de DE con la vertical." class="img-fluid figure-img" src="../content/resources/ejemploRitter1-4.png" style="width:100%;max-width:334px"/></p>
-<figcaption>Diagrama de cuerpo libre de la sección</figcaption>
+<figcaption>Diagrama de sólido libre de la sección</figcaption>
 </figure>
 </div>
 <p><strong>Cálculo de <span class="math inline">\(T_{DF}\)</span>:</strong> Ponemos la ecuación de momento nulo en el nudo E. Como las tensiones <span class="math inline">\(T_{CE}\)</span> y <span class="math inline">\(T_{DE}\)</span> pasan por él, no generan momento y nos las quitamos. Por lo tanto, podemos calcular directamente la tensión <span class="math inline">\(T_{DF}\)</span>:</p>
