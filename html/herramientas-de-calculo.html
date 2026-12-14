@@ -50,7 +50,7 @@
 <li><strong>Rigidez:</strong> las deformaciones se mantienen dentro de límites admisibles.</li>
 <li><strong>Estabilidad:</strong> la estructura conserva su configuración resistente y no vuelca ni pierde estabilidad por fenómenos como el pandeo.</li>
 </ul>
-<p>En esta unidad calcularemos el <strong>equilibrio estático</strong> y los esfuerzos N/V/M. Las comprobaciones de resistencia, rigidez y estabilidad pertenecen al dimensionado y no se deducen solo de que se cumplan las ecuaciones de equilibrio.</p>
+<p>En esta unidad calcularemos el <strong>equilibrio estático</strong> y los esfuerzos internos de las vigas (axil N, cortante V y flector M, que verás en la página de vigas). Las comprobaciones de resistencia, rigidez y estabilidad pertenecen al dimensionado y no se deducen solo de que se cumplan las ecuaciones de equilibrio.</p>
 <div class="marco marco-teoria"><p class="marco-titulo">Cuándo usar cada herramienta</p>
 <p>Usa las componentes vectoriales cuando aparezca una fuerza inclinada y el momento cuando calcules reacciones. El centro de gravedad se desarrolla en el desplegable siguiente.</p>
 </div>
@@ -80,7 +80,7 @@
 </div>
 <p>Si tenemos un cuerpo con orificios, podemos considerar estos como objetos de <strong>masa negativa</strong>, a efectos de calcular el centro de gravedad global.</p>
 <div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo de cálculo del centro de gravedad</p>
-<p>Halla las coordenadas del centro de gravedad de la chapa cuadrada agujereada de la de la figura:</p>
+<p>Halla las coordenadas del centro de gravedad de la chapa cuadrada agujereada de la figura:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img alt="Chapa cuadrada de 16 cm de lado, con un vértice en el origen de los ejes X e Y, y un agujero circular de 5 cm de radio cuyo centro está a 8 cm de altura y a 5 cm del borde derecho." class="img-fluid figure-img" src="../content/resources/chapaCG.png" width="350"/></p>
@@ -106,7 +106,7 @@
 </div>
 <section class="level3" data-number="3.1.1" id="ejercicio-propuesto">
 <h3 class="" data-number="3.1.1"><span class="header-section-number">3.1.1</span> Ejercicio propuesto</h3>
-<p><strong>1.</strong> Dada la pieza siguiente, realizada en alambre de grosor homogéneo, calcula el radio de la forma circular que hará que el centro de masas del sistema esté justo en el punto de unión de la forma recta y la circular. <em>(Solución: R = 2,82 cm)</em></p>
+<p><strong>1.</strong> Dada la pieza siguiente, realizada en alambre de grosor homogéneo, calcula el radio de la forma circular que hará que el centro de masas del sistema, que aquí es lo mismo que su centro de gravedad, esté justo en el punto de unión de la forma recta y la circular. <em>(Solución: R = 2,82 cm)</em></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
 <p><img alt="Varilla de 10 cm sobre el eje X que parte del origen O, unida a un aro de radio R situado a la izquierda del origen." class="img-fluid figure-img" src="../content/resources/ejercicio2.png" width="399"/></p>
@@ -118,7 +118,7 @@
 </details>
 <section class="level2" data-number="3.2" id="componentes-vectoriales-de-una-fuerza">
 <h2 class="" data-number="3.2"><span class="header-section-number">3.2</span> Componentes vectoriales de una fuerza</h2>
-<p>Las fuerzas son magnitudes vectoriales definidos por: <strong>Módulo</strong>, <strong>Punto de aplicación</strong>, <strong>Dirección</strong> y <strong>Sentido</strong>.</p>
+<p>Las fuerzas son magnitudes vectoriales definidas por: <strong>Módulo</strong>, <strong>Punto de aplicación</strong>, <strong>Dirección</strong> y <strong>Sentido</strong>.</p>
 <p>Dada una fuerza <span class="math inline">\(F\)</span> cuya dirección forma un ángulo <span class="math inline">\(\alpha\)</span> con el eje horizontal (<span class="math inline">\(X\)</span>):</p>
 <div class="quarto-layout-panel" data-layout="[60, 40]" data-valign="center">
 <div class="quarto-layout-row">
@@ -211,6 +211,8 @@
 </div>
 <p><br/>
 En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)</strong>.</p>
+<p>El <strong>brazo</strong>, \(d_{\perp}\), es la distancia perpendicular desde O hasta la línea de acción de la fuerza, no la distancia hasta su punto de aplicación. Por ejemplo, si aprietas una tuerca con una llave de 0,20 m tirando del extremo del mango con 50 N, perpendicular a él, el momento respecto del centro de la tuerca es \(M_O = 50 \cdot \text{0,20} = 10\ \text{N·m}\). Si tiras con la misma fuerza pero formando 30° con el mango, solo hace girar la componente perpendicular al mango, \(50 \cdot \text{sen}\,30^{\circ} = 25\ \text{N}\), y el momento baja a \(25 \cdot \text{0,20} = 5\ \text{N·m}\): es lo mismo que multiplicar los 50 N por su brazo, que ahora es \(\text{0,20} \cdot \text{sen}\,30^{\circ} = \text{0,10}\ \text{m}\). Así se trata la tensión del cable en el ejemplo resuelto 3.5.1. Una fuerza cuya línea de acción pasa por O no tiene brazo: su momento respecto de O es cero.</p>
+<p>El <strong>signo</strong> dice hacia dónde tiende a girar el cuerpo. Para plantear las ecuaciones de equilibrio usaremos siempre el mismo convenio: momentos <strong>positivos</strong> si hacen girar en sentido <strong>antihorario</strong> y negativos si hacen girar en sentido horario (es el criterio del apartado 4.1 de la página de vigas). En la llave, si el mango sale hacia la derecha de la tuerca y tiras hacia abajo de su extremo, el giro es horario y el momento es −10 N·m.</p>
 </section>
 <section class="level2" data-number="3.5" id="condiciones-de-equilibrio">
 <h2 class="" data-number="3.5"><span class="header-section-number">3.5</span> Condiciones de equilibrio</h2>
@@ -222,6 +224,9 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <p><span class="math display">\[\sum \vec{M_{i}}=0\]</span></p></li>
 </ul>
 <p>Estas condiciones pueden establecerse para cada uno de los tres ejes principales del espacio (x, y, z), por lo que tendríamos <strong>6 ecuaciones de equilibrio</strong> de un sólido (tres con las fuerzas y tres con los momentos).</p>
+<p>En los problemas de esta unidad todas las fuerzas están en un mismo plano, el xy, y el único giro posible es alrededor del eje perpendicular a ese plano. De las seis ecuaciones quedan entonces <strong>tres</strong>, las mismas que usarás con las vigas:</p>
+<p><span class="math display">\[\sum F_{x}=0 \quad ; \quad \sum F_{y}=0 \quad ; \quad \sum M=0\]</span></p>
+<p>La de momentos se puede plantear respecto de cualquier punto. Con tres ecuaciones se calculan, como mucho, tres incógnitas; por eso conviene tomar momentos en un punto por el que pasen otras incógnitas, que así no aparecen en la ecuación. Es lo que hace el ejemplo siguiente.</p>
 <section class="level3" data-number="3.5.1" id="ejemplo-barra-cable">
 <h3 class="" data-number="3.5.1"><span class="header-section-number">3.5.1</span> Ejemplo resuelto: barra sostenida por un cable</h3>
 <div class="marco marco-nota"><p class="marco-titulo">Dos significados de «tensión»</p><p>La <strong>tensión de un cable</strong> es una <strong>fuerza</strong>: la que el cable ejerce, tirando, sobre la pieza que sujeta. Se representa con <span class="math inline">\(T\)</span> y se mide en <strong>newtons (N)</strong>. No la confundas con la tensión <span class="math inline">\(\sigma\)</span> de los ensayos de materiales, que es una fuerza por unidad de superficie y se mide en pascales (Pa). Cuando un enunciado pide «la tensión del cable», pide esa fuerza en newtons.</p></div>
@@ -299,7 +304,7 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <p>Se pide:</p>
 <ol type="a">
 <li>Dibujar el diagrama del sólido libre indicando correctamente el sentido de todas las fuerzas.</li>
-<li>Calcular la tensión en la cuerda y la fuerza que ejerce el pivote en P sobre el asta <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(T = 2,46 \text{ kN}\)</span>; <span class="math inline">\(R = 3,44 \text{ kN}\)</span>; <span class="math inline">\(\theta = 44,28^{\circ}\)</span>)</p></details></li>
+<li>Calcular la tensión en la cuerda y la fuerza que ejerce el pivote en P sobre el asta <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(T = 2,46 \text{ kN}\)</span>; <span class="math inline">\(R = 3,44 \text{ kN}\)</span>; <span class="math inline">\(\theta = 44,28^{\circ}\)</span>, ángulo de R con la horizontal)</p></details></li>
 </ol>
 <hr/>
 <p><strong>5 (PAU).</strong> Para colgar un cartel en la fachada de un edificio, se usa una barra horizontal con un extremo fijo en la pared a cierta altura. El otro extremo de la barra se sujeta con un cable tensor que se fija a la pared 3,2 m por encima del apoyo fijo de la barra.</p>

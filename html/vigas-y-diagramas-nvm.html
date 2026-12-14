@@ -102,7 +102,7 @@
 <ul>
 <li><strong>Esfuerzo axil (N):</strong> genera tensiones normales, <strong>según la dirección del eje longitudinal de la viga.</strong> Es producido por la suma de todas las cargas y reacciones paralelas al eje longitudinal de la viga. El esfuerzo puede ser de tracción (tiende a estirar la viga) o de compresión (tiende a aplastarla).</li>
 <li><strong>Esfuerzo cortante (V):</strong> genera tensiones <strong>tangenciales en la viga.</strong> Es producido por aquellas cargas y reacciones aplicadas en dirección perpendicular al eje longitudinal de la viga.</li>
-<li><strong>Momento flector (M):</strong> normalmente es el esfuerzo más determinante y genera tensiones normales en la viga (aparecen tensiones de tracción en la parte externa del giro y de compresión en la parte interna). Es producido por aquellas cargas y reacciones perpendiculares al eje longitudinal de la viga, fuerzas paralelas al eje pero descentradas y momentos de giro aplicados.</li>
+<li><strong>Momento flector (M):</strong> normalmente es el esfuerzo más determinante y genera tensiones normales en la viga (aparecen tensiones de tracción en la parte externa del giro y de compresión en la parte interna). Es producido por aquellas cargas y reacciones perpendiculares al eje longitudinal de la viga, fuerzas paralelas al eje pero descentradas y momentos de giro aplicados. Es el esfuerzo que produce la <strong>flexión</strong> de la tabla de la página de elementos.</li>
 </ul>
 <section class="level3" data-number="4.3.1" id="criterio-de-signos-para-los-esfuerzos-internos">
 <h3 class="" data-number="4.3.1"><span class="header-section-number">4.3.1</span> Criterio de signos para los esfuerzos internos</h3>
@@ -181,7 +181,7 @@
 <p>Al mover el punto de corte a lo largo de la viga, los valores de N, V y M cambian. Se escriben las expresiones en cada tramo, teniendo en cuenta la posición de las cargas.</p>
 <p>Por ejemplo, si hay una carga puntual, el cortante cambia bruscamente en ese punto, mientras que el momento flector cambia de forma lineal entre cargas.</p>
 <h2>4. Dibujar los diagramas</h2>
-<p>Con los valores obtenidos, se dibujan tres diagramas (uno debajo del otro):</p>
+<p>Con los valores obtenidos, se dibujan tres diagramas, uno debajo del otro y con el mismo eje horizontal, que es la posición x a lo largo de la viga. La tabla dice qué representa el eje vertical de cada uno y qué forma suele tener; con cargas puntuales, que son las de esta unidad, V va a escalones y M en rectas (las curvas solo aparecen con cargas repartidas, que son ampliación).</p>
 <table class="caption-top table tabla-datos">
 <colgroup>
 <col style="width: 33%"/>
@@ -213,6 +213,14 @@
 </tr>
 </tbody>
 </table>
+<p>Con los diagramas dibujados, compruébalos y busca en ellos el momento máximo:</p>
+<ul>
+<li>Donde no hay cargas, \(V\) es constante y \(M\) es una recta.</li>
+<li>Bajo cada carga puntual o reacción, \(V\) da un <strong>salto</strong> igual a esa fuerza: hacia arriba si la fuerza va hacia arriba y hacia abajo si va hacia abajo. \(M\) no salta (salvo que en ese punto actúe un momento aplicado): solo cambia de pendiente.</li>
+<li>En un extremo libre y en un apoyo articulado (fijo o móvil) situado en un extremo, \(M = 0\). En un empotramiento, en cambio, \(M\) no es cero: su valor absoluto es el del momento de empotramiento.</li>
+<li>Mientras \(V\) es positivo, \(M\) crece al avanzar hacia la derecha; cuando \(V\) es negativo, decrece. Por eso el <strong>momento flector máximo</strong> se busca primero donde \(V\) cambia de signo o se anula, y se compara con los valores en los extremos y en los apoyos. En los voladizos y en las vigas empotradas, el mayor valor absoluto suele estar en el empotramiento, aunque allí \(V\) no cambie de signo.</li>
+</ul>
+<p>La sección donde \(|M|\) es máximo se llama <strong>sección crítica</strong>: es la más solicitada de la viga y la primera que habría que comprobar a resistencia. En el ejemplo 1 lo verás: \(V\) salta de 12 a −3 kN en x = 1 m, bajo la carga, y justo ahí está el momento máximo, 12 kN·m; en los dos apoyos, \(M = 0\).</p>
 <p>Todo esto lo entenderás mejor con los ejemplos resueltos que tienes a continuación.</p>
 <hr/>
 </div>
@@ -400,7 +408,7 @@ R_{AY} &amp;= 15\,000 - 3000 = 12\,000 \text{ N} = \mathbf{12 \text{ kN}}
 <li>Dibujar el diagrama de sólido libre del puente cuando el vehículo pesado haya recorrido 25 m del puente desde el extremo fijo, y calcular el valor de las reacciones en ambos apoyos en condiciones de equilibrio estático. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(R_{Ax} = 0\)</span>; <span class="math inline">\(R_{Ay} = 860,83 \text{ kN}\)</span>; <span class="math inline">\(R_{By} = 860,83 \text{ kN}\)</span>)</p></details></li>
 <li>Representar los diagramas de esfuerzos cortantes y momentos flectores en la viga, y determinar el momento flector máximo que debe soportar la viga cuando el camión esté en esa posición. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Sol:</em> <span class="math inline">\(0 \leq x \leq 25 \rightarrow V = 860,83 \text{ kN},\ M = 860,83x \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(25 \leq x \leq 50 \rightarrow V = -860,83 \text{ kN},\ M = -860,83x + 43\,041,4 \text{ kN}\cdot\text{m}\)</span>; <span class="math inline">\(M_{max} = 21\,520,69 \text{ kN}\cdot\text{m}\)</span>)</p></details></li>
 </ol>
-<p><em>(NOTA: este ejercicio está planteado para considerar el peso de la viga como una carga puntual aplicada en su centro de masas, no como una distribución continua de carga).</em></p>
+<p><em>(NOTA: este ejercicio está planteado para considerar el peso de la viga como una carga puntual aplicada en su centro (su centro de gravedad, porque la viga es homogénea), no como una distribución continua de carga).</em></p>
 <hr/>
 <p><strong>6 (PAU).</strong> El estudio de arquitectura Andalusí está desarrollando el proyecto de un bloque de viviendas en primera línea de playa en Almería. Una de las viviendas del ático dispone de una terraza voladiza de 4 m de longitud que sobresale desde la fachada principal. La terraza se modela como una viga con un extremo empotrado en la fachada y el otro extremo en voladizo.</p>
 <p>Teniendo en cuenta el tamaño total de la terraza, se estima que durante una fiesta puede albergar un grupo de personas con un peso total de 8,5 kN. El peso de la losa de hormigón de la terraza es de 16,8 kN.</p>
