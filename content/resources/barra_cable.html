@@ -38,7 +38,7 @@
       background: #fff; color: var(--morado); font-weight: 700; cursor: pointer;
     }
     button.primary { background: var(--morado); color: #fff; }
-    button:focus-visible, input:focus-visible { outline: 3px solid #f4b400; outline-offset: 2px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #f4b400; outline-offset: 2px; }
     svg { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
     .hint { font-size: .94rem; color: #50545c; }
     .results { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: .6rem; }
@@ -47,6 +47,18 @@
     .warning { margin-top: .8rem; border-left: 5px solid var(--rojo); background: #fff0f0; padding: .7rem .8rem; }
     .ok { border-left-color: var(--verde); background: #eef9f3; }
     .hidden { display: none; }
+    .aviso { margin-top: .8rem; border-left: 5px solid var(--morado); background: var(--morado-claro); padding: .7rem .8rem; }
+    .mine { margin-top: 1rem; }
+    .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+    .control output { white-space: nowrap; }
+    #scene text { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+    fieldset { border: 1px solid var(--borde); border-radius: 9px; background: #fff; margin: 0 0 .8rem; padding: .6rem .8rem .8rem; min-width: 0; }
+    legend { font-weight: 700; color: var(--morado); padding: 0 .3rem; }
+    .campo { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .2rem .6rem; align-items: center; margin-top: .5rem; }
+    .campo label { font-weight: 650; }
+    .campo input, .campo select { width: 100%; min-width: 0; font: inherit; padding: .4rem .5rem; border: 1px solid #7a7f89; border-radius: 6px; background: #fff; color: var(--tinta); }
+    .campo input:disabled, .campo select:disabled { background: #eceef1; color: var(--tinta); opacity: 1; }
+    .campo output { grid-column: 2; font-size: .88rem; color: #50545c; min-height: 1.3em; }
     table { width:100%; border-collapse:collapse; margin:.7rem 0; font-size:.94rem; }
     th,td { padding:.45rem; border-bottom:1px solid var(--borde); text-align:left; }
     th { background:var(--morado-claro); }
@@ -58,7 +70,7 @@
     .steps li + li { margin-top: .35rem; }
     .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f0f1f3; padding: .1rem .3rem; border-radius: 4px; }
     @media (max-width: 780px) {
-      .layout { grid-template-columns: 1fr; }
+      .layout, .dos { grid-template-columns: minmax(0, 1fr); }
       .results { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
     }
   </style>
@@ -66,7 +78,7 @@
 <body>
 <main>
   <h1>Barra articulada con cable</h1>
-  <p class="lead">Trabajo individual. Estos dos casos se han generado para ti. Haz tus cálculos y predicciones antes de pulsar <strong>Comprobar</strong>.</p>
+  <p class="lead">Trabajo individual. Estos dos casos se han generado para ti. El simulador no enseña sus resultados hasta que escribes tu predicción y los tuyos.</p>
   <section class="panel dataset" aria-labelledby="mis-datos">
     <h2 id="mis-datos">Mis dos casos</h2>
     <p><strong>Código de datos: <output id="datasetCode">—</output></strong></p>
@@ -74,14 +86,14 @@
     <table><thead><tr><th>Dato</th><th>Caso 1</th><th>Caso 2</th></tr></thead><tbody id="datasetRows"></tbody></table>
     <button type="button" id="random">Aleatorio</button>
     <div id="confirmRandom" class="warning hidden" role="alert">
-      <p>¿Has copiado los datos de los dos casos en tu informe? Si continúas, se sustituirán y se ocultarán los resultados.</p>
+      <p>¿Has copiado en tu informe los datos de los dos casos y tu registro? Si continúas, se sustituirán los datos y se borrará todo lo que hayas escrito aquí.</p>
       <button type="button" id="regenerate">Sí, generar otros dos casos</button>
       <button type="button" id="cancelRandom">Conservar mis datos</button>
     </div>
-    <details><summary>Copiar los datos al informe</summary>
+    <details><summary>Copiar los datos y el registro al informe</summary>
       <label for="dataText">Selecciona y copia este texto, o utiliza el botón.</label>
       <textarea id="dataText" readonly></textarea>
-      <button type="button" id="copyData">Copiar datos</button>
+      <button type="button" id="copyData">Copiar datos y registro</button>
       <p id="copyStatus" aria-live="polite"></p>
     </details>
     <p id="randomError" class="warning hidden" role="alert"></p>
@@ -111,23 +123,16 @@
         <button type="button" data-case="0" aria-pressed="true">Caso 1</button>
         <button type="button" data-case="1" aria-pressed="false">Caso 2</button>
       </div>
-      <div class="action-row">
-        <button class="primary" id="check" type="button">Comprobar</button>
-        <button id="hide" type="button">Ocultar resultados</button>
-      </div>
-      <p class="hint">Se usa <em>g</em> = 9,81 m/s². La barra es homogénea y su peso actúa en el centro.</p>
-      <p class="hint">Los dos casos mantienen L, h y las masas. Solo cambia b. Las flechas indican el sentido de las fuerzas; su longitud no representa su módulo.</p>
+      <p class="hint">Se usa <em>g</em> = 9,81 m/s². La barra es homogénea.</p>
+      <p class="hint">Los dos casos mantienen L, h y las masas. Solo cambia b. El esquema no dibuja las fuerzas: el diagrama de sólido libre lo haces tú.</p>
     </div>
 
     <div class="panel" aria-labelledby="esquema">
-      <h2 id="esquema">Esquema y diagrama de fuerzas</h2>
+      <h2 id="esquema">Esquema del sistema</h2>
       <svg id="scene" viewBox="0 0 900 500" role="img" aria-labelledby="svgTitle svgDesc">
         <title id="svgTitle">Barra horizontal articulada y sostenida por un cable</title>
-        <desc id="svgDesc">La barra tiene una articulación a la izquierda, un cable inclinado y dos pesos verticales. Al comprobar aparecen la tensión y las reacciones.</desc>
+        <desc id="svgDesc">La barra está articulada a la pared por la izquierda, un cable inclinado la une a un punto más alto de la pared y de su extremo derecho cuelga una masa. Se acotan L, b y h.</desc>
         <defs>
-          <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a52a2a"/></marker>
-          <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1769aa"/></marker>
-          <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#176b45"/></marker>
           <pattern id="wall" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#999" stroke-width="4"/></pattern>
         </defs>
         <rect x="42" y="55" width="35" height="355" fill="url(#wall)"/>
@@ -138,19 +143,9 @@
         <circle id="anchor" cx="90" cy="120" r="9" fill="#20232a"/>
         <circle id="joint" cx="503" cy="330" r="9" fill="#20232a"/>
 
-        <line id="barWeight" x1="420" y1="345" x2="420" y2="420" stroke="#a52a2a" stroke-width="5" marker-end="url(#arrowRed)"/>
-        <text id="barWeightLabel" x="430" y="397" fill="#a52a2a" font-size="20" font-weight="700">P barra</text>
-        <line id="loadWeight" x1="750" y1="345" x2="750" y2="445" stroke="#a52a2a" stroke-width="5" marker-end="url(#arrowRed)"/>
-        <text id="loadWeightLabel" x="765" y="420" fill="#a52a2a" font-size="20" font-weight="700">P carga</text>
-
-        <g id="answerVectors" class="hidden">
-          <line id="tensionVector" x1="503" y1="330" x2="420" y2="250" stroke="#1769aa" stroke-width="6" marker-end="url(#arrowBlue)"/>
-          <text id="tensionLabel" x="400" y="235" fill="#1769aa" font-size="20" font-weight="700">T</text>
-          <line id="axVector" x1="90" y1="330" x2="185" y2="330" stroke="#176b45" stroke-width="6" marker-end="url(#arrowGreen)"/>
-          <text id="axLabel" x="155" y="315" fill="#176b45" font-size="20" font-weight="700">Aₓ</text>
-          <line id="ayVector" x1="90" y1="330" x2="90" y2="255" stroke="#176b45" stroke-width="6" marker-end="url(#arrowGreen)"/>
-          <text id="ayLabel" x="105" y="275" fill="#176b45" font-size="20" font-weight="700">Aᵧ</text>
-        </g>
+        <line id="loadRope" x1="750" y1="338" x2="750" y2="385" stroke="#50545c" stroke-width="4"/>
+        <rect id="loadBox" x="726" y="385" width="48" height="42" rx="4" fill="#d7d8dd" stroke="#20232a" stroke-width="3"/>
+        <text id="loadLabel" x="750" y="450" text-anchor="middle" fill="#444" font-size="18">masa</text>
 
         <line id="dimL" x1="90" y1="475" x2="750" y2="475" stroke="#666" stroke-width="2"/>
         <text id="dimLLabel" x="400" y="495" fill="#444" font-size="18">L = 4,0 m</text>
@@ -158,30 +153,63 @@
         <text id="dimHLabel" x="100" y="205" fill="#444" font-size="18">h = 2,0 m</text>
       </svg>
 
+    </div>
+  </section>
+
+  <section class="panel mine" aria-labelledby="mi-trabajo">
+    <h2 id="mi-trabajo">Antes de comprobar el caso <span id="caseNumber2">1</span></h2>
+        <div class="dos">
+        <div>
+        <fieldset id="pred0">
+          <legend>Mi predicción</legend>
+          <div class="campo"><label for="p0ay">Signo de Aᵧ</label>
+            <select id="p0ay"><option value="">Elige…</option><option>positivo</option><option>negativo</option></select></div>
+        </fieldset>
+        <fieldset id="pred1" class="hidden">
+          <legend>Mi predicción: del caso 1 al caso 2…</legend>
+          <div class="campo"><label for="p1t">T</label>
+            <select id="p1t"><option value="">Elige…</option><option>aumenta</option><option>disminuye</option><option>no cambia</option></select></div>
+          <div class="campo"><label for="p1ax">Aₓ</label>
+            <select id="p1ax"><option value="">Elige…</option><option>aumenta</option><option>disminuye</option><option>no cambia</option></select></div>
+          <div class="campo"><label for="p1ay">Aᵧ, con su signo</label>
+            <select id="p1ay"><option value="">Elige…</option><option>aumenta</option><option>disminuye</option><option>no cambia</option></select></div>
+        </fieldset>
+        </div>
+        <fieldset>
+          <legend>Mi cálculo, en newtons</legend>
+          <div class="campo"><label for="vt">T</label><input id="vt" type="text" autocomplete="off" aria-describedby="vtEco"><output id="vtEco" for="vt"></output></div>
+          <div class="campo"><label for="vax">Aₓ</label><input id="vax" type="text" autocomplete="off" aria-describedby="vaxEco"><output id="vaxEco" for="vax"></output></div>
+          <div class="campo"><label for="vay">Aᵧ</label><input id="vay" type="text" autocomplete="off" aria-describedby="vayEco"><output id="vayEco" for="vay"></output></div>
+          <p class="hint">Escribe cada reacción con su signo: Aₓ es positiva si se aleja de la pared, y Aᵧ, si va hacia arriba.</p>
+        </fieldset>
+        </div>
+        <p class="hint" id="avisoRegistro">Al pulsar «Comprobar», tu predicción y tu cálculo quedan registrados con la hora y ya no se pueden cambiar.</p>
+      <div class="action-row">
+        <button class="primary" id="check" type="button">Comprobar</button>
+        <button id="hide" type="button">Ocultar resultados</button>
+        <button id="copyData2" class="hidden" type="button">Copiar datos y registro</button>
+      </div>
+      <p id="falta" class="warning hidden" role="alert"></p>
+      <p id="copyStatus2" class="hint" aria-live="polite"></p>
       <div id="results" class="results hidden" aria-live="polite">
         <div class="result">Ángulo del cable<strong id="thetaResult">—</strong></div>
         <div class="result">Tensión, T<strong id="tResult">—</strong></div>
         <div class="result">Reacción, Aₓ<strong id="axResult">—</strong></div>
         <div class="result">Reacción, Aᵧ<strong id="ayResult">—</strong></div>
       </div>
-      <div id="message" class="warning hidden" aria-live="polite"></div>
-    </div>
+      <div id="message" class="aviso hidden" aria-live="polite"></div>
   </section>
 
   <section class="steps">
     <strong>Orden de trabajo</strong>
     <ol>
-      <li>Copia los datos de ambos casos en tu informe. Dibuja en tu cuaderno el diagrama de sólido libre y calcula la tensión y las reacciones para el <strong>Caso 1</strong>.</li>
-      <li>Predice el signo de A<sub>y</sub> y después pulsa <strong>Comprobar</strong>.</li>
-      <li>Selecciona el <strong>Caso 2</strong>. Sin comprobar todavía, predice los cambios y resuélvelo también en tu cuaderno.</li>
-      <li>Comprueba y contrasta ambos resultados. Añade al informe imágenes escaneadas o fotografías legibles de los diagramas y los desarrollos de cálculo de ambos casos.</li>
+      <li>Copia los datos de ambos casos en tu informe. Para el <strong>Caso 1</strong>, dibuja en tu cuaderno el diagrama de sólido libre y calcula la tensión y las reacciones.</li>
+      <li>Escribe en el simulador tu predicción del signo de A<sub>y</sub> y tus tres resultados, y pulsa <strong>Comprobar</strong>.</li>
+      <li>Selecciona el <strong>Caso 2</strong>. Predice primero qué cambiará y por qué, resuélvelo en tu cuaderno, escribe aquí tu predicción y tus resultados, y comprueba.</li>
+      <li>Pulsa <strong>Copiar datos y registro</strong> y pega el texto en tu informe. Contrasta los resultados y añade imágenes escaneadas o fotografías legibles de los diagramas y los desarrollos de cálculo de ambos casos.</li>
     </ol>
   </section>
 
-  <details>
-    <summary><strong>Relaciones que puedes utilizar</strong></summary>
-    <p><span class="formula">ΣM<sub>A</sub> = 0</span> permite obtener la componente vertical de la tensión. Después, <span class="formula">ΣF<sub>x</sub> = 0</span> y <span class="formula">ΣF<sub>y</sub> = 0</span> permiten obtener las reacciones.</p>
-  </details>
 </main>
 
 <script>
@@ -216,19 +244,15 @@
     return datasetFromIndices([31,31,21,29,10,10].map(n=>randomInt(n,source)));
   }
   // END RANDOM CORE
-  let dataset, activeCase = 0;
+  let dataset, activeCase = 0, textoDatos = "";
   const ids = ["length", "attach", "height", "barMass", "loadMass"];
   const out = Object.fromEntries(ids.map(id => [id, document.getElementById(id + "Out")]));
   const scene = {
     bar: document.getElementById("bar"), cable: document.getElementById("cable"),
     anchor: document.getElementById("anchor"), joint: document.getElementById("joint"),
-    barWeight: document.getElementById("barWeight"), barWeightLabel: document.getElementById("barWeightLabel"),
-    loadWeight: document.getElementById("loadWeight"), loadWeightLabel: document.getElementById("loadWeightLabel"),
+    loadRope: document.getElementById("loadRope"), loadBox: document.getElementById("loadBox"), loadLabel: document.getElementById("loadLabel"),
     dimL: document.getElementById("dimL"), dimLLabel: document.getElementById("dimLLabel"),
-    dimBLabel: document.getElementById("dimBLabel"), dimHLabel: document.getElementById("dimHLabel"),
-    answerVectors: document.getElementById("answerVectors"), tensionVector: document.getElementById("tensionVector"),
-    tensionLabel: document.getElementById("tensionLabel"), axVector: document.getElementById("axVector"),
-    axLabel: document.getElementById("axLabel"), ayVector: document.getElementById("ayVector"), ayLabel: document.getElementById("ayLabel")
+    dimBLabel: document.getElementById("dimBLabel"), dimHLabel: document.getElementById("dimHLabel")
   };
   const results = document.getElementById("results");
   const message = document.getElementById("message");
@@ -258,7 +282,6 @@
     const x0 = 90, y0 = 330, barPx = scale*d.L;
     const xEnd = x0 + barPx;
     const xJoint = x0 + (d.b / d.L) * barPx;
-    const xMid = x0 + barPx / 2;
     const yAnchor = y0 - scale*d.h;
 
     out.length.value = `${number(d.L)} m`;
@@ -272,10 +295,8 @@
     scene.cable.setAttribute("x2", xJoint);
     scene.anchor.setAttribute("cy", yAnchor);
     scene.joint.setAttribute("cx", xJoint);
-    scene.barWeight.setAttribute("x1", xMid); scene.barWeight.setAttribute("x2", xMid);
-    scene.barWeightLabel.setAttribute("x", xMid + 10);
-    scene.loadWeight.setAttribute("x1", xEnd); scene.loadWeight.setAttribute("x2", xEnd);
-    scene.loadWeightLabel.setAttribute("x", xEnd + 12);
+    scene.loadRope.setAttribute("x1", xEnd); scene.loadRope.setAttribute("x2", xEnd);
+    scene.loadBox.setAttribute("x", xEnd - 24); scene.loadLabel.setAttribute("x", xEnd);
     scene.dimL.setAttribute("x2", xEnd);
     scene.dimLLabel.setAttribute("x", x0 + barPx / 2 - 35);
     scene.dimLLabel.textContent = `L = ${number(d.L)} m`;
@@ -284,41 +305,93 @@
     scene.dimHLabel.textContent = `h = ${number(d.h)} m`;
     scene.dimHLabel.setAttribute('y', (yAnchor+y0)/2);
 
-    scene.tensionVector.setAttribute("x1", xJoint); scene.tensionVector.setAttribute("y1", y0);
-    const ux = (x0 - xJoint) / Math.hypot(xJoint - x0, y0 - yAnchor);
-    const uy = (yAnchor - y0) / Math.hypot(xJoint - x0, y0 - yAnchor);
-    scene.tensionVector.setAttribute("x2", xJoint + ux * 115); scene.tensionVector.setAttribute("y2", y0 + uy * 115);
-    scene.tensionLabel.setAttribute("x", xJoint + ux * 125 - 10); scene.tensionLabel.setAttribute("y", y0 + uy * 125 - 5);
-
-    const ayDirection = s.ay >= 0 ? -1 : 1;
-    scene.ayVector.setAttribute("y2", y0 + ayDirection * 85);
-    scene.ayLabel.setAttribute("y", y0 + ayDirection * 70);
-
     if (showAnswers) {
       document.getElementById("thetaResult").textContent = `${number(s.theta * 180 / Math.PI)}°`;
       document.getElementById("tResult").textContent = force(s.t);
       document.getElementById("axResult").textContent = force(s.ax);
       document.getElementById("ayResult").textContent = `${s.ay < 0 ? "−" : ""}${force(Math.abs(s.ay))}`;
-      scene.answerVectors.classList.remove("hidden"); results.classList.remove("hidden"); message.classList.remove("hidden");
-      if (s.ay < 0) {
-        message.classList.remove("ok");
-        message.innerHTML = `<strong>Aᵧ es negativa.</strong> La articulación ejerce una fuerza hacia abajo sobre la barra. No la cambies de signo: interpreta por qué aparece y comprueba si el apoyo real podría ejercerla.`;
-      } else {
-        message.classList.add("ok");
-        message.innerHTML = `<strong>Aᵧ es positiva.</strong> La articulación ejerce una fuerza hacia arriba. Compara este caso con el anterior y relaciona el cambio con el momento que aporta el cable.`;
-      }
+      results.classList.remove("hidden"); message.classList.remove("hidden");
+      message.textContent = `Aᵧ ${s.ay < 0 ? "<" : ">"} 0: interpreta qué significa.`;
     } else {
-      scene.answerVectors.classList.add("hidden"); results.classList.add("hidden"); message.classList.add("hidden");
+      results.classList.add("hidden"); message.classList.add("hidden");
     }
   }
 
-  document.getElementById("check").addEventListener("click", () => draw(true));
+  // Registro previo: sin predicción y sin los tres resultados propios no se enseña nada.
+  const $ = id => document.getElementById(id);
+  const PRED = [[["p0ay", "el signo de Aᵧ"]], [["p1t", "qué le pasa a T"], ["p1ax", "qué le pasa a Aₓ"], ["p1ay", "qué le pasa a Aᵧ"]]];
+  const VAL = [["vt", "T"], ["vax", "Aₓ"], ["vay", "Aᵧ"]];
+  let registro, sinCopiar = false;
+  const registroVacio = () => [0, 1].map(() => ({textos: {}, valores: null, pred: null, hora: null}));
+  const newtons = v => `${v.toLocaleString("es-ES", {maximumFractionDigits: 2}).replace("-", "−")} N`;
+  // Coma o punto decimal; el punto seguido de tres cifras es separador de millares (1.006 = mil seis).
+  function leer(texto) {
+    let t = texto.replace(/[\s\u00a0\u202f]/g, "").replace(/[−–]/g, "-").replace(/N$/i, "");
+    if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+    else if (/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+    return /^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t) ? Number(t) + 0 : null;
+  }
+  function eco(id) {
+    const texto = $(id).value.trim(), v = leer(texto);
+    $(id + "Eco").textContent = !texto ? "" : v === null ? "No es un número: escribe, por ejemplo, 12,5" : `Se lee ${newtons(v)}`;
+  }
+  function mostrarFormulario() {
+    const r = registro[activeCase], hecho = r.hora !== null;
+    $("caseNumber2").textContent = activeCase + 1;
+    $("pred0").classList.toggle("hidden", activeCase !== 0);
+    $("pred1").classList.toggle("hidden", activeCase !== 1);
+    [...PRED[activeCase], ...VAL].forEach(([id]) => { $(id).value = r.textos[id] || ""; $(id).disabled = hecho; });
+    VAL.forEach(([id]) => { if (hecho) $(id + "Eco").textContent = ""; else eco(id); });
+    $("avisoRegistro").textContent = hecho ? `Registrado el ${r.hora}. Ya no se puede cambiar.`
+      : "Al pulsar «Comprobar», tu predicción y tu cálculo quedan registrados con la hora y ya no se pueden cambiar.";
+    $("falta").classList.add("hidden");
+    $("copyData2").classList.toggle("hidden", !registro.some(x => x.hora));
+    $("copyStatus2").textContent = "";
+  }
+  function textoRegistro() {
+    const lineas = registro.map((r, i) => {
+      if (!r.hora) return `Caso ${i + 1}: sin comprobar todavía`;
+      const pred = i === 0 ? `signo de Aᵧ ${r.pred[0]}` : `T ${r.pred[0]}; Aₓ ${r.pred[1]}; Aᵧ ${r.pred[2]}`;
+      return `Caso ${i + 1}: comprobado el ${r.hora}\n  Mi predicción: ${pred}\n  Mi cálculo inicial: T = ${newtons(r.valores[0])}; Aₓ = ${newtons(r.valores[1])}; Aᵧ = ${newtons(r.valores[2])}`;
+    });
+    return "\n\nRegistro de lo que escribí antes de comprobar\n" + lineas.join("\n");
+  }
+  function actualizarTexto() { $("dataText").value = textoDatos + textoRegistro(); }
+  function comprobar() {
+    const r = registro[activeCase];
+    if (r.hora === null) {
+      const falta = $("falta");
+      const avisar = t => { falta.textContent = t; falta.classList.remove("hidden"); };
+      if (activeCase === 1 && registro[0].hora === null)
+        return avisar("Comprueba antes el caso 1: tu predicción del caso 2 dice qué cambia respecto a él.");
+      const sinPred = PRED[activeCase].filter(([id]) => !$(id).value).map(x => x[1]);
+      const sinValor = VAL.filter(([id]) => leer($(id).value.trim()) === null).map(x => x[1]);
+      const partes = [];
+      if (sinPred.length) partes.push("predecir " + sinPred.join(", "));
+      if (sinValor.length) partes.push("escribir tu resultado de " + sinValor.join(", "));
+      if (partes.length) return avisar("Antes de comprobar te falta " + partes.join(" y ") + ".");
+      r.pred = PRED[activeCase].map(([id]) => $(id).value);
+      r.valores = VAL.map(([id]) => leer($(id).value.trim()));
+      r.hora = new Date().toLocaleString("es-ES", {day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit"});
+      sinCopiar = true;
+      actualizarTexto(); mostrarFormulario();
+    }
+    draw(true);
+  }
+  [...PRED[0], ...PRED[1], ...VAL].forEach(([id]) => $(id).addEventListener("input", () => {
+    registro[activeCase].textos[id] = $(id).value;
+    if (id[0] === "v") eco(id);
+    $("falta").classList.add("hidden");
+  }));
+  window.addEventListener("beforeunload", e => { if (sinCopiar) { e.preventDefault(); e.returnValue = ""; } });
+
+  $("check").addEventListener("click", comprobar);
   document.getElementById("hide").addEventListener("click", () => draw(false));
   document.querySelectorAll("[data-case]").forEach(button => button.addEventListener("click", () => {
     activeCase = Number(button.dataset.case);
     document.getElementById('caseNumber').textContent = activeCase+1;
     document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.case)===activeCase)));
-    draw(false);
+    mostrarFormulario(); draw(false);
   }));
   function newDataset() {
     try {
@@ -329,7 +402,8 @@
       const [a,b]=dataset.cases;
       const rows=[['Longitud L (m)',number(a.L),number(b.L)],['Unión del cable b (m)',number(a.b),number(b.b)],['Altura h (m)',number(a.h),number(b.h)],['Masa de la barra (kg)',a.mb,b.mb],['Masa suspendida (kg)',a.ml,b.ml],['Gravedad g (m/s²)','9,81','9,81']];
       document.getElementById('datasetRows').innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
-      document.getElementById('dataText').value='Código: '+dataset.code+'\nDato | Caso 1 | Caso 2\n'+rows.map(r=>r.join(' | ')).join('\n');
+      textoDatos='Código: '+dataset.code+'\nDato | Caso 1 | Caso 2\n'+rows.map(r=>r.join(' | ')).join('\n');
+      registro=registroVacio(); sinCopiar=false; actualizarTexto(); mostrarFormulario();
       document.getElementById('copyStatus').textContent='';
       document.getElementById('randomError').classList.add('hidden');
       document.getElementById('check').disabled=false;
@@ -345,12 +419,28 @@
   document.getElementById('random').addEventListener('click',()=>document.getElementById('confirmRandom').classList.remove('hidden'));
   document.getElementById('cancelRandom').addEventListener('click',()=>document.getElementById('confirmRandom').classList.add('hidden'));
   document.getElementById('regenerate').addEventListener('click',newDataset);
-  document.getElementById('copyData').addEventListener('click',async()=>{
-    const field=document.getElementById('dataText'); field.focus(); field.select();
-    try { await navigator.clipboard.writeText(field.value); document.getElementById('copyStatus').textContent='Datos copiados. Pégalos en tu informe.'; }
-    catch(e) { document.getElementById('copyStatus').textContent='Datos seleccionados: utiliza Copiar en tu dispositivo y pégalos en tu informe.'; }
-  });
+  async function copiar(estado) {
+    const field=document.getElementById('dataText');
+    const hechos=registro.filter(x=>x.hora).length;
+    const que=hechos===2?'Datos y registro de los dos casos':hechos===1?'Datos y registro del caso 1':'Datos';
+    try { await navigator.clipboard.writeText(field.value); sinCopiar=false; estado.textContent=que+' copiados. Pégalos en tu informe.'; }
+    catch(e) { field.closest('details').open=true; field.focus(); field.select(); sinCopiar=false; document.getElementById('copyStatus').textContent=que+' seleccionados: utiliza Copiar en tu dispositivo y pégalos en tu informe.'; }
+  }
+  document.getElementById('copyData').addEventListener('click',()=>copiar(document.getElementById('copyStatus')));
+  document.getElementById('copyData2').addEventListener('click',()=>copiar(document.getElementById('copyStatus2')));
   newDataset();
+
+  // Dentro del libro, el marco se ajusta al alto del contenido (sin barra de desplazamiento interior).
+  function ajustarMarco() {
+    try {
+      const marco=window.frameElement; if(!marco) return;
+      const alto=Math.ceil(document.body.getBoundingClientRect().height);
+      if(window.innerWidth<40||alto<120) return;
+      const nuevo=(alto+4)+'px'; if(marco.style.height!==nuevo) marco.style.height=nuevo;
+    } catch(e) { /* en otro origen se queda el alto fijado en la página */ }
+  }
+  if(window.ResizeObserver) new ResizeObserver(ajustarMarco).observe(document.body);
+  window.addEventListener('load',ajustarMarco);
 })();
 </script>
 </body>

@@ -52,11 +52,12 @@
 </ul>
 <p>En esta unidad calcularemos el <strong>equilibrio estático</strong> y los esfuerzos internos de las vigas (axil N, cortante V y flector M, que verás en la página de vigas). Las comprobaciones de resistencia, rigidez y estabilidad pertenecen al dimensionado y no se deducen solo de que se cumplan las ecuaciones de equilibrio.</p>
 <div class="marco marco-teoria"><p class="marco-titulo">Cuándo usar cada herramienta</p>
-<p>Usa las componentes vectoriales cuando aparezca una fuerza inclinada y el momento cuando calcules reacciones. El centro de gravedad se desarrolla en el desplegable siguiente.</p>
+<p>Usa las componentes vectoriales cuando aparezca una fuerza inclinada y el momento cuando calcules reacciones. El centro de gravedad (apartado 3.1, en el desplegable siguiente) y la fuerza resultante (apartado 3.3) son ampliación.</p>
 </div>
-<details><summary><strong>Centro de gravedad</strong></summary>
+<details><summary><strong>Centro de gravedad (ampliación)</strong></summary>
 <section class="level2" data-number="3.1" id="centro-de-gravedad">
-<h2 class="" data-number="3.1"><span class="header-section-number">3.1</span> Centro de gravedad</h2>
+<h2 class="" data-number="3.1"><span class="header-section-number">3.1</span> Centro de gravedad (ampliación)</h2>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Calcular el centro de gravedad de una pieza no entra en el examen de esta unidad salvo que se diga lo contrario en clase. En los problemas te darán su posición o la barra será homogénea, y entonces su peso actúa en el centro.</p></div>
 <p>El concepto del <strong>centro de gravedad</strong> es fundamental en el diseño de estructuras, en la física, en la ingeniería, y en muchas otras disciplinas que dependen del equilibrio y la estabilidad de los cuerpos.</p>
 <p>El centro de gravedad de un cuerpo es el punto en el cual <strong>se puede considerar que está concentrado todo su peso o masa</strong>, en términos de cómo la gravedad actúa sobre él. En otras palabras, es el punto en el que las fuerzas de gravedad que actúan sobre cada una de las partículas que componen el cuerpo se equilibran y suman, permitiendo que <strong>el objeto se comporte como si todo su peso estuviera concentrado en ese lugar.</strong></p>
 <p><strong>Características</strong> del centro de gravedad:</p>
@@ -144,6 +145,7 @@
 </div>
 </div>
 </div>
+<p><strong>Si el enunciado no da el ángulo, sino dos longitudes</strong>, dibuja el triángulo rectángulo que forman: la tangente del ángulo es el cateto opuesto dividido entre el contiguo. Por ejemplo, una rampa que sube 1,2 m en 5,0 m medidos en horizontal forma con el suelo un ángulo <span class="math inline">\(\alpha = \arctan \frac{\text{1,2}}{\text{5,0}} = \text{13,50}^{\circ}\)</span>.</p>
 <div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo resuelto. Descomposición de fuerzas.</p>
 <p>Una persona tira de una cuerda atada a una piedra con una fuerza de 400 N. Si el ángulo que forma la cuerda con la horizontal es de 40°, calcular:</p>
 <ol type="a">
@@ -159,7 +161,8 @@
 </div>
 </section>
 <section class="level2" data-number="3.3" id="fuerza-resultante">
-<h2 class="" data-number="3.3"><span class="header-section-number">3.3</span> Fuerza resultante</h2>
+<h2 class="" data-number="3.3"><span class="header-section-number">3.3</span> Fuerza resultante (ampliación)</h2>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Sustituir varias fuerzas por una sola no entra en el examen de esta unidad salvo que se diga lo contrario en clase. Lo que usarás en los problemas es la condición del apartado 3.5: en un cuerpo en equilibrio, todas las fuerzas suman cero.</p></div>
 <p>Dos o más fuerzas son <strong>concurrentes</strong> cuando sus <strong>líneas de acción</strong> se cortan en un mismo punto. En ese caso podemos sustituirlas por una sola fuerza resultante equivalente.</p>
 <p>Para calcular el valor de la fuerza resultante, se descompone cada fuerza en sus componentes <span class="math inline">\(F_X\)</span>, <span class="math inline">\(F_Y\)</span>, y se suman. Desde el punto de vista vectorial:</p>
 <div class="bloque bloque-formula"><p class="marco-titulo">Suma vectorial</p>
@@ -266,7 +269,7 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <h2 class="" data-number="3.6"><span class="header-section-number">3.6</span> Ejercicios de aplicación</h2>
 <div class="bloque bloque-actividad"><p class="marco-titulo">Ejercicios de aplicación</p>
 <p>Practica con estos ejercicios. La tarea que debes entregar está en el apartado <a href="#practica-barra-cable">Práctica: comprobación de una barra con cable</a>, al final de esta página, y utiliza tus dos casos aleatorios.</p>
-<p><strong>1.</strong> Una persona carga en un hombro una barra de madera de 2 m con un cubo en cada extremo. La carga de uno de los cubos es tres veces la del otro (F).</p>
+<p><strong>1 (ampliación).</strong> Una persona carga en un hombro una barra de madera de 2 m con un cubo en cada extremo. La carga de uno de los cubos es tres veces la del otro (F).</p>
 <ol type="a">
 <li>Calcula el módulo de la fuerza resultante. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Solución:</em> <span class="math inline">\(F_R = 4F\)</span>, vertical y hacia abajo)</p></details></li>
 <li>Calcula el punto de apoyo de la barra para que la carga esté equilibrada. <details class="solucion-diferida"><summary>Consultar resultado después de intentarlo</summary><p><em>(Solución:</em> el apoyo está a 1,5 m del cubo de carga <span class="math inline">\(F\)</span> y a 0,5 m del cubo de carga <span class="math inline">\(3F\)</span>)</p></details></li>
@@ -349,35 +352,36 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <div class="marco marco-actividad"><p class="marco-titulo">Enunciado</p>
 <p>Una barra horizontal homogénea está articulada a una pared y se sostiene mediante un cable. En su extremo cuelga una masa. Calcula la tensión del cable y las reacciones de la articulación, comprueba tus resultados y explica qué ocurre al mover el punto de unión del cable.</p>
 <p><strong>El trabajo es individual de principio a fin, incluido el uso del simulador.</strong> Al abrirlo encontrarás dos casos con datos aleatorios. Los dos mantienen la longitud de la barra, la altura del anclaje y las masas; solo cambia la distancia desde la articulación hasta la unión del cable.</p>
-<p><strong>Copia en tu informe todos los datos de los dos casos y su código antes de hacer nada más. No salgas de esta página ni la recargues hasta tenerlos copiados: al recargar, al volver a pulsar «Aleatorio» o al abrir el simulador en otra ventana, los datos cambian.</strong> El botón «Aleatorio» genera un nuevo conjunto. Los botones «Caso 1» y «Caso 2» permiten alternar sin cambiar tus datos. No uses los datos ni las respuestas de otra persona.</p>
+<p><strong>Copia en tu informe todos los datos de los dos casos y su código antes de hacer nada más. No salgas de esta página ni la recargues hasta haber comprobado los dos casos y copiado también el registro: al recargar, al volver a pulsar «Aleatorio» o al abrir el simulador en otra ventana, los datos cambian y se borra lo que hayas escrito en él.</strong> El botón «Aleatorio» genera un nuevo conjunto. Los botones «Caso 1» y «Caso 2» permiten alternar sin cambiar tus datos. No uses los datos ni las respuestas de otra persona.</p>
 <h3>Qué debes hacer</h3><ol>
 <li>Haz una copia de la plantilla de informe en Google Docs y registra los datos de tus dos casos.</li>
-<li>Para el caso 1, dibuja en tu cuaderno el diagrama de sólido libre con fuerzas, ejes y distancias. Plantea las ecuaciones de equilibrio y calcula T, A<sub>x</sub> y A<sub>y</sub>, con unidades. Anota tu predicción razonada del signo de A<sub>y</sub> antes de comprobar.</li>
-<li>Pulsa «Comprobar» y registra el resultado. Si no coincide con tu cálculo, conserva el desarrollo inicial y explica la corrección. El simulador redondea las fuerzas al newton: si tu resultado difiere del suyo en 1 N o menos, coinciden.</li>
-<li>Selecciona el caso 2. Antes de mostrar los resultados, predice qué cambiará, dibuja su diagrama y realiza también los cálculos en el cuaderno. Después comprueba y compara.</li>
+<li>Para el caso 1, dibuja en tu cuaderno el diagrama de sólido libre con fuerzas, ejes y distancias. Escribe en el informe tu predicción razonada del signo de A<sub>y</sub>. Después plantea las ecuaciones de equilibrio y calcula T, A<sub>x</sub> y A<sub>y</sub>, con unidades.</li>
+<li>Escribe en el simulador tu predicción y tus tres resultados, y pulsa «Comprobar». Hasta que no estén todos, el simulador no enseña los suyos; al pulsar, lo que has escrito queda registrado con la hora y ya no se puede cambiar. Anota en la tabla del informe los valores del simulador. Si alguno no coincide con tu cálculo, conserva el desarrollo inicial y explica la corrección. El simulador redondea las fuerzas al newton: si tu resultado difiere del suyo en 1 N o menos, coinciden.</li>
+<li>Selecciona el caso 2. Predice primero qué cambiará y por qué, dibuja su diagrama y realiza también los cálculos en el cuaderno. Escribe en el simulador tu predicción y tus resultados, comprueba y compara.</li>
+<li>Pulsa «Copiar datos y registro» y pega el texto en el apartado «Registro del simulador» de tu informe, sin modificarlo.</li>
 <li>Añade al informe imágenes escaneadas o fotografías legibles de <strong>los diagramas y los desarrollos de cálculo de ambos casos</strong>. No basta con una captura del simulador ni con copiar sus resultados.</li>
-<li>Explica los cambios utilizando el equilibrio de momentos y de fuerzas. Interpreta el sentido físico de la reacción vertical cuando su valor es negativo.</li>
+<li>Explica los cambios utilizando el equilibrio de momentos y de fuerzas. Si alguna reacción te sale negativa, interprétala: qué significa ese signo y si la articulación puede ejercer esa fuerza.</li>
 </ol>
-<details class="modelo-memoria"><summary>Ver cómo queda en el informe un caso bien resuelto (con otros datos)</summary>
-<p>Este modelo usa datos inventados, distintos de los tuyos: L = 3,0 m; b = 2,8 m; h = 1,6 m; masa de la barra, 25 kg; masa suspendida, 35 kg; g = 9,81 m/s². Fíjate en <strong>qué</strong> aparece y en <strong>qué orden</strong>, no en los números.</p>
+<details class="modelo-memoria"><summary>Ver qué va en cada apartado del informe (con una estructura distinta)</summary>
+<p>El ejemplo es una viga horizontal de 4,0 m con un apoyo fijo en A y un apoyo móvil en B, uno en cada extremo. Soporta una carga vertical de 600 N a 3,0 m de A, y su peso propio es despreciable. <strong>No es tu práctica:</strong> no tiene cable ni articulación en la pared, así que su diagrama y sus ecuaciones no te sirven para tus casos. Fíjate en <strong>qué</strong> va en cada apartado y en <strong>qué orden</strong>.</p>
 <ol>
-<li><strong>Datos copiados del simulador</strong>, con el código del conjunto, en la tabla de la plantilla.</li>
-<li><strong>Diagrama de sólido libre</strong> (foto del cuaderno, legible): la barra sola; en A, <span class="math inline">\(A_x\)</span> y <span class="math inline">\(A_y\)</span> con el sentido supuesto; en el punto de unión, <span class="math inline">\(T\)</span> a lo largo del cable; el peso de la barra en su centro y el de la carga en el extremo; los ejes, el ángulo <span class="math inline">\(\theta\)</span> y las cotas L, b y h.</li>
-<li><strong>Predicción razonada, escrita antes de calcular:</strong> «El cable se une muy cerca del extremo del que cuelga la carga, así que espero que sostenga casi toda la carga y parte del peso de la barra, pero no todo el peso. Entonces la articulación tendrá que empujar un poco hacia arriba: espero <span class="math inline">\(A_y > 0\)</span> y pequeña».</li>
-<li><strong>Cálculo, con la fórmula antes que los números y la unidad en cada resultado:</strong>
-<p><span class="math display">\[\text{sen}\,\theta = \frac{h}{\sqrt{b^2 + h^2}} = \frac{\text{1,6}}{\text{3,225}} = \text{0,4961}\]</span></p>
-<p><span class="math display">\[\cos\theta = \frac{\text{2,8}}{\text{3,225}} = \text{0,8682}\]</span></p>
-<p><span class="math display">\[P_{barra} = 25 \cdot \text{9,81} = \text{245,25}\ \text{N}\]</span></p>
-<p><span class="math display">\[P_{carga} = 35 \cdot \text{9,81} = \text{343,35}\ \text{N}\]</span></p>
-<p><span class="math display">\[\sum M_A = 0:\quad T\,\text{sen}\,\theta \cdot b - P_{barra} \cdot \frac{L}{2} - P_{carga} \cdot L = 0\]</span></p>
-<p><span class="math display">\[T = \frac{\text{245,25} \cdot \text{1,5} + \text{343,35} \cdot \text{3,0}}{\text{0,4961} \cdot \text{2,8}} = \text{1 006,4}\ \text{N}\]</span></p>
-<p><span class="math display">\[\sum F_x = 0:\quad A_x = T\cos\theta = \text{873,8}\ \text{N}\]</span></p>
-<p><span class="math display">\[\sum F_y = 0:\quad A_y = P_{barra} + P_{carga} - T\,\text{sen}\,\theta\]</span></p>
-<p><span class="math display">\[A_y = \text{588,6} - \text{499,3} = \text{89,3}\ \text{N}\]</span></p>
+<li><strong>Datos.</strong> Todos, con su símbolo y su unidad, antes de empezar: L = 4,0 m; distancia de A a la carga, d = 3,0 m; carga, P = 600 N.</li>
+<li><strong>Predicción, antes de calcular.</strong> Escribe qué esperas y por qué, con una razón de fuerzas o de momentos. En la viga, la pregunta sería cuál de los dos apoyos soporta más. Contestar solo «el B» no es una predicción razonada: falta la causa.</li>
+<li><strong>Diagrama de sólido libre</strong> (foto del cuaderno, legible). El cuerpo aislado, sin dibujar los apoyos: en su lugar van las fuerzas que ejercen. Cada fuerza lleva su nombre, su punto de aplicación y el sentido que supones. Añade los ejes y todas las distancias que vayas a usar. En la viga serían <span class="math inline">\(R_{AY}\)</span> en A y <span class="math inline">\(R_{BY}\)</span> en B, hacia arriba; la carga P, hacia abajo; y las cotas L y d.</li>
+<li><strong>Cálculo.</strong> Di qué ecuación usas, escribe la fórmula antes que los números y pon la unidad en cada resultado:
+<p>Momentos en A, <span class="math inline">\(\sum M_A = 0\)</span>:</p>
+<p><span class="math display">\[R_{BY} \cdot L - P \cdot d = 0\]</span></p>
+<p><span class="math display">\[R_{BY} = \frac{P \cdot d}{L}\]</span></p>
+<p><span class="math display">\[R_{BY} = \frac{600 \cdot \text{3,0}}{\text{4,0}} = 450\ \text{N}\]</span></p>
+<p>Fuerzas verticales, <span class="math inline">\(\sum F_y = 0\)</span>:</p>
+<p><span class="math display">\[R_{AY} + R_{BY} - P = 0\]</span></p>
+<p><span class="math display">\[R_{AY} = P - R_{BY}\]</span></p>
+<p><span class="math display">\[R_{AY} = 600 - 450 = 150\ \text{N}\]</span></p>
 </li>
-<li><strong>Comprobación con el simulador:</strong> «El simulador da T = 1006 N, A<sub>x</sub> = 874 N y A<sub>y</sub> = 89 N. Coinciden con mi cálculo: las diferencias son menores de 1 N y se deben al redondeo. La predicción del signo de A<sub>y</sub> era correcta». Si no hubiera coincidido, se deja el cálculo original, se señala dónde está el error y se escribe la corrección debajo.</li>
+<li><strong>Comprobación.</strong> Pon tu valor y el de la comprobación uno al lado del otro, magnitud a magnitud, y explica cada diferencia. Si encuentras un error, deja el cálculo original, señala dónde está y escribe la corrección debajo.</li>
+<li><strong>Explicación.</strong> Apoya cada afirmación en una de tus ecuaciones: di qué término cambia y qué efecto tiene. No basta con decir qué número ha salido mayor.</li>
 </ol>
-<p>Este modelo es <strong>un solo caso</strong>. Tu informe tiene dos y, además, la explicación de por qué cambian los resultados al mover el punto de unión del cable.</p>
+<p>La viga es <strong>un solo caso</strong>. Tu informe tiene dos y, además, la explicación de por qué cambian los resultados al mover el punto de unión del cable.</p>
 </details>
 <p><a class="btn btn-primary" href="https://docs.google.com/document/d/1HFXdBUwylmGN59RHGgvrE5zvUAAY-7sejtL9btoVIhU/copy" role="button" target="_blank" rel="noopener">Hacer una copia del informe en Google Docs</a></p>
 <h3>Entrega y calificación</h3>
@@ -393,7 +397,7 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <p>La práctica aporta el <strong>10 %</strong> y el examen el <strong>90 %</strong> de la nota del criterio de cálculo de estructuras. Además, el informe sirve como evidencia de tu competencia para documentar técnicamente un trabajo.</p>
 </div>
 <div class="marco marco-teoria"><p class="marco-titulo">Simulador</p>
-<iframe src="../content/resources/barra_cable.html" title="Simulador individual de una barra articulada con cable" style="width:100%;height:1500px;border:1px solid #c8d6e4;border-radius:.5rem" loading="lazy"></iframe>
+<iframe src="../content/resources/barra_cable.html" title="Simulador individual de una barra articulada con cable" style="width:100%;height:2300px;border:1px solid #c8d6e4;border-radius:.5rem" loading="lazy"></iframe>
 <p><a href="../content/resources/barra_cable.html" target="_blank" rel="noopener">Abrir el simulador en una ventana nueva</a>. Esta ventana genera sus propios datos: copia los de la ventana en la que vayas a trabajar.</p>
 </div></section></div>
 </div>
