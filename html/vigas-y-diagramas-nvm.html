@@ -51,7 +51,7 @@
 <p>Esos cinco ejercicios también están en la colección de problemas, con otro número: el 2 de esta página es el problema 2 de la colección; el 3, el 4; el 4, el 5; el 5, el 7; y el 6, el 9. La colección tiene además otros problemas para practicar.</p>
 <p><a download="coleccion_estructuras_con_resultados.pdf" href="../content/resources/coleccion_estructuras_con_resultados.pdf" target="_blank">Abrir la colección de problemas</a></p>
 
-<p>Resuelve también los problemas que se indiquen en clase.</p>
+<p>Resuelve también los problemas que se indiquen en clase. Todos se hacen en el cuaderno y no se entregan: corrígelos con los resultados, que en la colección están al final. Sobre datos, unidades y cifras, sigue lo que dice el apartado 3.6 de Herramientas de cálculo.</p>
 </div>
 <p>Una viga puede estar en <strong>equilibrio</strong> y, aun así, no cumplir por resistencia, rigidez o estabilidad. En equilibrio, la resultante de fuerzas y momentos es nula; la resistencia evita superar la capacidad del material; la rigidez limita la deformación; y la estabilidad evita perder la configuración resistente.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -168,6 +168,7 @@
 <p>Antes de analizar los esfuerzos internos, hay que conocer cómo reacciona la viga en sus apoyos. Se aplican las ecuaciones de equilibrio:</p>
 <p><span class="math display">\[\sum F_{x}=0 \quad ; \quad \sum F_{y}=0 \quad ; \quad \sum M_{z}=0\]</span></p>
 <p>De ahí se obtienen las reacciones verticales, horizontales y de momento, si las hay. En los ejemplos isostáticos de esta unidad habrá tres incógnitas independientes y una disposición estable.</p>
+<p>Toma momentos en un apoyo, para que sus fuerzas no aparezcan en la ecuación. Si la viga está empotrada, tómalos en el empotramiento; su momento de reacción sí aparece, porque es una incógnita más. Antes de seguir, comprueba las reacciones con otra ecuación de momentos, en un punto que no hayas usado: tiene que dar 0. Un error aquí se arrastra a todos los diagramas.</p>
 <h2>2. “Cortar” la viga mentalmente</h2>
 <p>Se hace un corte imaginario en un punto cualquiera de la viga, a una distancia “<span class="math inline">\(x\)</span>” del extremo izquierdo, para analizar una de las partes.</p>
 <p>Sobre esa parte se dibujan los esfuerzos internos que aparecen en la sección, en su sentido positivo (figuras del apartado 4.3.1):</p>
@@ -177,9 +178,29 @@
 <li><span class="math inline">\(M(x)\)</span>: momento interno (flector).</li>
 </ul>
 <p>Y <strong>se vuelven a aplicar las ecuaciones de equilibrio a esa porción.</strong></p>
+<p><strong>Dónde cortar.</strong> Una vez en cada tramo, en una sección cualquiera. Empieza un tramo nuevo en cada carga, en cada apoyo y en cada momento aplicado.</p>
+<p><strong>Con qué parte te quedas.</strong> Las dos dan el mismo resultado. Usa la <strong>izquierda</strong>, que es la del criterio del apartado 4.3.1. La <strong>derecha</strong> te ahorra trabajo si la viga está empotrada por la izquierda y libre por la derecha, porque en esa parte solo hay cargas. Si la eliges, los signos de la suma se invierten: son positivas las fuerzas hacia <strong>abajo</strong> y los momentos <strong>antihorarios</strong>. La x se sigue midiendo desde el extremo izquierdo. Escribe en cada tramo qué parte usas.</p>
+<p>Si en la parte que eliges hay un empotramiento, su momento de reacción entra en la suma de \(M(x)\) con su signo, y no se multiplica por ninguna distancia.</p>
+<div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo resuelto. El mismo corte, por la izquierda y por la derecha</p>
+<p>Una viga de longitud L = 2 m está empotrada por su extremo izquierdo, A, y soporta una carga P = 6 kN hacia abajo en su extremo libre, B.</p>
+<p><strong>Reacciones</strong> (antihorario positivo). \(R_{AY}\) va hacia arriba y \(M_A\) es antihorario:</p>
+<p>\[R_{AY} = P = 6\ \text{kN}\]</p>
+<p>\[M_A = P \cdot L = 12\ \text{kN·m}\]</p>
+<p><strong>Parte izquierda.</strong> Tiene \(R_{AY}\), cuyo momento respecto del corte es horario (+), y \(M_A\), antihorario (−):</p>
+<p>\[V(x) = R_{AY} = 6\ \text{kN}\]</p>
+<p>\[M(x) = R_{AY} \cdot x - M_A\]</p>
+<p>\[M(x) = 6x - 12\ \text{kN·m}\]</p>
+<p><strong>Parte derecha.</strong> Solo tiene P: va hacia abajo (+), está a una distancia L − x del corte y su momento es horario (−):</p>
+<p>\[V(x) = P = 6\ \text{kN}\]</p>
+<p>\[M(x) = -P \cdot (L - x)\]</p>
+<p>\[M(x) = -6 \cdot (2 - x)\]</p>
+<p>\[M(x) = 6x - 12\ \text{kN·m}\]</p>
+<p>Salen las mismas leyes.</p>
+</div>
 <h2>3. Expresar cada esfuerzo en función de la posición x</h2>
 <p>Al mover el punto de corte a lo largo de la viga, los valores de N, V y M cambian. Se escriben las expresiones en cada tramo, teniendo en cuenta la posición de las cargas.</p>
 <p>Por ejemplo, si hay una carga puntual, el cortante cambia bruscamente en ese punto, mientras que el momento flector cambia de forma lineal entre cargas.</p>
+<p>Comprueba las expresiones en cada punto que separa dos tramos: las dos leyes de M tienen que dar ahí el mismo valor, salvo que haya un momento aplicado. Las de V no, porque el cortante da un salto; por eso puedes incluir ese punto en cualquiera de los dos tramos.</p>
 <h2>4. Dibujar los diagramas</h2>
 <p>Con los valores obtenidos, se dibujan tres diagramas, uno debajo del otro y con el mismo eje horizontal, que es la posición x a lo largo de la viga. La tabla dice qué representa el eje vertical de cada uno y qué forma suele tener; con cargas puntuales, que son las de esta unidad, V va a escalones y M en rectas (las curvas solo aparecen con cargas repartidas, que son ampliación).</p>
 <table class="caption-top table tabla-datos">
@@ -213,6 +234,7 @@
 </tr>
 </tbody>
 </table>
+<p>En tus diagramas se tienen que ver el eje x alineado con la viga, con las posiciones de las cargas y de los apoyos; los valores positivos por encima del eje y los negativos por debajo; la unidad, y el valor, con su signo, al principio y al final de cada tramo. Un diagrama con la forma correcta pero sin valores está incompleto.</p>
 <p>Con los diagramas dibujados, compruébalos y busca en ellos el momento máximo:</p>
 <ul>
 <li>Donde no hay cargas, \(V\) es constante y \(M\) es una recta.</li>
@@ -220,6 +242,7 @@
 <li>En un extremo libre y en un apoyo articulado (fijo o móvil) situado en un extremo, \(M = 0\). En un empotramiento, en cambio, \(M\) no es cero: su valor absoluto es el del momento de empotramiento.</li>
 <li>Mientras \(V\) es positivo, \(M\) crece al avanzar hacia la derecha; cuando \(V\) es negativo, decrece. Por eso el <strong>momento flector máximo</strong> se busca primero donde \(V\) cambia de signo o se anula, y se compara con los valores en los extremos y en los apoyos. En los voladizos y en las vigas empotradas, el mayor valor absoluto suele estar en el empotramiento, aunque allí \(V\) no cambie de signo.</li>
 </ul>
+<p>Con cargas puntuales no hace falta buscar más: como \(M\) va en rectas, su mayor valor está siempre en el extremo de algún tramo. Calcula \(M\) en todos ellos, quédate con el mayor en valor absoluto y da dos datos: cuánto vale, con su signo y su unidad, y en qué posición x está.</p>
 <p>La sección donde \(|M|\) es máximo se llama <strong>sección crítica</strong>: es la más solicitada de la viga y la primera que habría que comprobar a resistencia. En el ejemplo 1 lo verás: \(V\) salta de 12 a −3 kN en x = 1 m, bajo la carga, y justo ahí está el momento máximo, 12 kN·m; en los dos apoyos, \(M = 0\).</p>
 <p>Todo esto lo entenderás mejor con los ejemplos resueltos que tienes a continuación.</p>
 <hr/>
@@ -272,7 +295,7 @@ R_{AY} &amp;= 15\,000 - 3000 = 12\,000 \text{ N} = \mathbf{12 \text{ kN}}
 </section>
 <section class="level3 unnumbered" id="cortar-la-viga-en-tramos">
 <h3 class="unnumbered">2. “Cortar” la viga en tramos</h3>
-<p>El procedimiento consiste en partir la viga en tramos, <strong>separados por cambios de carga o apoyos.</strong> Recorriendo la viga de izquierda a derecha, definimos un tramo cuando aparece una nueva carga.</p>
+<p>El procedimiento consiste en partir la viga en tramos, <strong>separados por cambios de carga o apoyos.</strong> Recorriendo la viga de izquierda a derecha, definimos un tramo cuando aparece una nueva carga o un apoyo.</p>
 <p>En este caso, la carga puntual <span class="math inline">\(P\)</span> en el punto C divide la viga en dos tramos: <strong>Tramo A-C</strong> y <strong>Tramo C-B</strong>.</p>
 </section>
 <section class="level3 unnumbered" id="expresar-los-esfuerzos-cortes">
@@ -566,7 +589,7 @@ R_{AY} &amp;= 15 - 5,25 = \mathbf{9,75 \text{ kN}}
 </div>
 <ol type="a">
 <li>Elabora los diagramas de momentos flectores y de esfuerzos cortantes correspondientes a la viga.</li>
-<li>Halla las tensiones máximas de tracción y compresión producidas en la viga como consecuencia de la flexión.</li>
+<li>Halla las tensiones máximas de tracción y compresión producidas en la viga como consecuencia de la flexión. Este cálculo no se estudia en la unidad, así que aquí tienes cómo se hace: se buscan en la sección crítica, la del momento flector máximo, y en una sección rectangular de base b y altura h valen \(\sigma = \frac{6 \cdot M_{max}}{b \cdot h^2}\). Si M es positivo, la tracción está abajo y la compresión, arriba.</li>
 </ol>
 <p><em>Solución:</em></p>
 <ul>
