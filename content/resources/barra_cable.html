@@ -202,7 +202,7 @@
 <script>
 (() => {
   const g = 9.81;
-  // BEGIN RANDOM CORE — 31 × 31 × 21 × 29 × 10 × 10 conjuntos equiprobables.
+  // BEGIN RANDOM CORE — 31 × 31 × 21 × 29 × 10 × 10 × 2 conjuntos equiprobables.
   function randomInt(n, source = crypto) {
     const limit = Math.floor(4294967296 / n) * n;
     const value = new Uint32Array(1);
@@ -221,14 +221,15 @@
     });
   }
   function datasetFromIndices(indices) {
-    const [il,ih,im,ip,ib1,ib2] = indices;
+    const [il,ih,im,ip,ib1,ib2,orden] = indices;
     const d = {L:(30+il)/10, h:(10+ih)/10, mb:20+5*im, ml:10+5*ip};
     const positions = positionOptions(300+10*il,d.mb,d.ml);
-    const serial = (((((il*31+ih)*21+im)*29+ip)*10+ib1)*10+ib2)+1;
-    return {code:'BC-'+String(serial).padStart(8,'0'), cases:[{...d,b:positions[0][ib1]},{...d,b:positions[1][ib2]}]};
+    const serial = ((((((il*31+ih)*21+im)*29+ip)*10+ib1)*10+ib2)*2+orden)+1;
+    const casos = [{...d,b:positions[0][ib1]},{...d,b:positions[1][ib2]}];
+    return {code:'BC-'+String(serial).padStart(9,'0'), cases:orden ? casos.reverse() : casos};
   }
   function generateDataset(source = crypto) {
-    return datasetFromIndices([31,31,21,29,10,10].map(n=>randomInt(n,source)));
+    return datasetFromIndices([31,31,21,29,10,10,2].map(n=>randomInt(n,source)));
   }
   // END RANDOM CORE
   let dataset, activeCase = 0, textoDatos = "";
@@ -335,13 +336,33 @@
     $("copyData2").classList.toggle("hidden", !registro.some(x => x.hora));
     $("copyStatus2").textContent = "";
   }
+  // Código de control: resume el código de datos y todo lo registrado. El comprobador docente repite esta cuenta.
+  function control() {
+    const limpio = t => t.replace(/\s/g, "");
+    const cifra = v => limpio(newtons(v)).replace(/[.N]/g, "").replace(",", ".").replace("−", "-");
+    const partes = registro.map((r, i) => `${i + 1}:` + (r.hora ? [r.pred.map(limpio).join(","), r.valores.map(cifra).join(","), limpio(r.hora)].join(";") : "-"));
+    const t = ["barra-cable/2026", dataset.code, ...partes].join("|");
+    let a = 0x9e3779b1, b = 0x5f356495;
+    for (let i = 0; i < t.length; i++) {
+      const c = t.charCodeAt(i);
+      a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677);
+      a ^= b >>> 15; b ^= a >>> 13;
+    }
+    a = Math.imul(a ^ (a >>> 16), 2246822507); b = Math.imul(b ^ (b >>> 13), 3266489909);
+    a ^= b >>> 16; b ^= a >>> 16;
+    const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let salida = "";
+    for (const n of [a >>> 0, b >>> 0]) for (let k = 0; k < 4; k++) salida += letras[(n >>> (5 * k)) & 31];
+    return salida.slice(0, 4) + "-" + salida.slice(4);
+  }
   function textoRegistro() {
     const lineas = registro.map((r, i) => {
       if (!r.hora) return `Caso ${i + 1}: sin comprobar todavía`;
       const pred = i === 0 ? `signo de Aᵧ ${r.pred[0]}` : `T ${r.pred[0]}; Aₓ ${r.pred[1]}; Aᵧ ${r.pred[2]}`;
       return `Caso ${i + 1}: comprobado el ${r.hora}\n  Mi predicción: ${pred}\n  Mi cálculo inicial: T = ${newtons(r.valores[0])}; Aₓ = ${newtons(r.valores[1])}; Aᵧ = ${newtons(r.valores[2])}`;
     });
-    return "\n\nRegistro de lo que escribí antes de comprobar\n" + lineas.join("\n");
+    return "\n\nRegistro de lo que escribí antes de comprobar\n" + lineas.join("\n")
+      + (registro.some(x => x.hora) ? `\nCódigo de control: ${control()} (deja de cuadrar si se cambia algo del registro)` : "");
   }
   function actualizarTexto() { $("dataText").value = textoDatos + textoRegistro(); }
   function comprobar() {
@@ -389,7 +410,7 @@
       const [a,b]=dataset.cases;
       const rows=[['Longitud L (m)',number(a.L),number(b.L)],['Unión del cable b (m)',number(a.b),number(b.b)],['Altura h (m)',number(a.h),number(b.h)],['Masa de la barra (kg)',a.mb,b.mb],['Masa suspendida (kg)',a.ml,b.ml],['Gravedad g (m/s²)','9,81','9,81']];
       document.getElementById('datasetRows').innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
-      textoDatos='Código: '+dataset.code+'\nDato | Caso 1 | Caso 2\n'+rows.map(r=>r.join(' | ')).join('\n');
+      textoDatos='Código de datos: '+dataset.code+'\nDato | Caso 1 | Caso 2\n'+rows.map(r=>r.join(' | ')).join('\n');
       registro=registroVacio(); sinCopiar=false; actualizarTexto(); mostrarFormulario();
       document.getElementById('copyStatus').textContent='';
       document.getElementById('randomError').classList.add('hidden');
