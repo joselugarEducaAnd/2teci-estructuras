@@ -68,7 +68,19 @@
 <section class="level2" data-number="2.2" id="tipos-de-apoyos-y-restricciones">
 <h2 class="" data-number="2.2"><span class="header-section-number">2.2</span> Tipos de apoyos y restricciones</h2>
 <p>El valor de las reacciones depende de las cargas y de las <strong>restricciones</strong> de la viga. No es lo mismo un apoyo simple que un empotramiento. Las <strong>limitaciones de movimiento</strong> que introducen los <strong>apoyos</strong> definen estas restricciones.</p>
-<p>Para el cálculo de vigas identificamos tres tipos principales:</p>
+<p>Para el cálculo de vigas identificamos tres tipos principales: el apoyo deslizante, el apoyo fijo y el empotramiento.</p>
+<style>iframe.sda04-apoyos{display:block;width:100%;height:1060px;border:0;background:#fff}@media(max-width:1000px){iframe.sda04-apoyos{height:1700px}}@media print{.sda04-apoyos-marco{display:none!important}}</style>
+<div class="marco marco-actividad sda04-apoyos-marco"><p class="marco-titulo">Averigua qué reacciones da cada apoyo</p>
+<p>Antes de leer las fichas que vienen después, descúbrelo tú, sin volver a mirar la figura anterior. En el simulador tienes los tres apoyos y, al lado, el símbolo con el que se dibuja cada uno. Te hará falta en todos los problemas de vigas: lo primero será cambiar cada apoyo por sus reacciones.</p>
+<ol>
+<li>Elige un apoyo y prueba los tres movimientos: empujar en horizontal, empujar hacia abajo y girar. Fíjate en cuáles impide.</li>
+<li>Marca las reacciones que esperas, una por cada movimiento impedido. R<sub>x</sub> es la fuerza horizontal; R<sub>y</sub>, la vertical; y M<sub>z</sub>, el momento que impide el giro.</li>
+<li>Pulsa <strong>Comprobar</strong> y repite con los otros dos apoyos, hasta completar la tabla del final.</li>
+</ol>
+<iframe class="sda04-apoyos" src="../content/resources/apoyos_viga.html" title="Simulador de los tres apoyos de una viga: se prueba qué movimientos impide cada uno y se deducen sus reacciones" loading="lazy"></iframe>
+</div>
+<script>(function(){function ajusta(){var f=document.querySelector("iframe.sda04-apoyos");if(!f||!f.getBoundingClientRect().width)return;try{var d=f.contentDocument;if(!d||d.readyState!=="complete"||!d.getElementById("comprobar"))return;var h=Math.ceil(d.documentElement.getBoundingClientRect().height)+8,w=f.clientWidth;if(h<300||(f._ancho===w&&h<=f.clientHeight))return;f._ancho=w;if(Math.abs(h-f.clientHeight)>4)f.style.height=h+"px";}catch(e){}}window.addEventListener("load",function(){ajusta();setTimeout(ajusta,400);});window.addEventListener("resize",function(){setTimeout(ajusta,200);});setInterval(ajusta,1000);})();</script>
+<p>Estas tres fichas recogen lo mismo que has comprobado. Úsalas para repasar.</p>
 <div class="quarto-layout-panel" data-layout="[33, 33, 33]" data-valign="top">
 <div class="quarto-layout-row">
 <section class="level3 unnumbered quarto-layout-cell" id="apoyo-deslizante" style="flex-basis: 33.3%;justify-content: flex-start;">
