@@ -43,22 +43,14 @@
 </button></header>
 <div class="box-content">
 <div id="20260825115631IDEV003" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260825115631IDEV003&quot;}">
-<style class="chrome-sda">.exe-content{--chrome:#3d6694;--chrome-osc:#294d75;--chrome-tinte:#eff3f8;--chrome-linea:#c8d6e4}</style><div class="exe-text"><p>Antes de calcular una estructura conviene separar cuatro ideas que no significan lo mismo:</p>
-<ul>
-<li><strong>Equilibrio:</strong> la resultante de fuerzas y momentos es nula; el cuerpo no acelera ni gira.</li>
-<li><strong>Resistencia:</strong> los elementos soportan las solicitaciones sin rotura ni fallo del material.</li>
-<li><strong>Rigidez:</strong> las deformaciones se mantienen dentro de límites admisibles.</li>
-<li><strong>Estabilidad:</strong> la estructura conserva su configuración resistente y no vuelca ni pierde estabilidad por fenómenos como el pandeo.</li>
-</ul>
-<p>En esta unidad calcularemos el <strong>equilibrio estático</strong> y los esfuerzos internos de las vigas (axil N, cortante V y flector M, que verás en la página de vigas). Las comprobaciones de resistencia, rigidez y estabilidad pertenecen al dimensionado y no se deducen solo de que se cumplan las ecuaciones de equilibrio.</p>
+<style class="chrome-sda">.exe-content{--chrome:#3d6694;--chrome-osc:#294d75;--chrome-tinte:#eff3f8;--chrome-linea:#c8d6e4}</style><div class="exe-text"><p>Para calcular las fuerzas de una estructura necesitas tres herramientas: descomponer una fuerza inclinada (3.2), calcular el momento de una fuerza (3.4) y las ecuaciones de equilibrio (3.5). Con las tres resolverás la barra con cable, que es un problema del examen y la práctica de esta unidad.</p>
 <div class="marco marco-teoria"><p class="marco-titulo">Cuándo usar cada herramienta</p>
-<p>Usa las componentes vectoriales cuando aparezca una fuerza inclinada y el momento cuando calcules reacciones. El centro de gravedad (apartado 3.1, en el desplegable siguiente) y la fuerza resultante (apartado 3.3) son ampliación.</p>
+<p>Usa las componentes vectoriales cuando aparezca una fuerza inclinada y el momento cuando calcules reacciones. El centro de gravedad (apartado 3.1) y la fuerza resultante (apartado 3.3) son ampliación y están en desplegables.</p>
 </div>
 <details><summary><strong>Centro de gravedad (ampliación)</strong></summary>
 <section class="level2" data-number="3.1" id="centro-de-gravedad">
 <h2 class="" data-number="3.1"><span class="header-section-number">3.1</span> Centro de gravedad (ampliación)</h2>
-<div class="marco marco-nota"><p><strong>Ampliación.</strong> Calcular el centro de gravedad de una pieza no entra en el examen de esta unidad salvo que se diga lo contrario en clase. En los problemas te darán su posición o la barra será homogénea, y entonces su peso actúa en el centro.</p></div>
-<p>El concepto del <strong>centro de gravedad</strong> es fundamental en el diseño de estructuras, en la física, en la ingeniería, y en muchas otras disciplinas que dependen del equilibrio y la estabilidad de los cuerpos.</p>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> En los problemas te darán la posición del centro de gravedad o la barra será homogénea, y entonces su peso actúa en el centro.</p></div>
 <p>El centro de gravedad de un cuerpo es el punto en el cual <strong>se puede considerar que está concentrado todo su peso o masa</strong>, en términos de cómo la gravedad actúa sobre él. En otras palabras, es el punto en el que las fuerzas de gravedad que actúan sobre cada una de las partículas que componen el cuerpo se equilibran y suman, permitiendo que <strong>el objeto se comporte como si todo su peso estuviera concentrado en ese lugar.</strong></p>
 <p><strong>Características</strong> del centro de gravedad:</p>
 <ol type="1">
@@ -160,9 +152,10 @@
 </ol>
 </div>
 </section>
+<details><summary><strong>Fuerza resultante (ampliación)</strong></summary>
 <section class="level2" data-number="3.3" id="fuerza-resultante">
 <h2 class="" data-number="3.3"><span class="header-section-number">3.3</span> Fuerza resultante (ampliación)</h2>
-<div class="marco marco-nota"><p><strong>Ampliación.</strong> Sustituir varias fuerzas por una sola no entra en el examen de esta unidad salvo que se diga lo contrario en clase. Lo que usarás en los problemas es la condición del apartado 3.5: en un cuerpo en equilibrio, todas las fuerzas suman cero.</p></div>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Lo que usarás en los problemas es la condición del apartado 3.5: en un cuerpo en equilibrio, todas las fuerzas suman cero.</p></div>
 <p>Dos o más fuerzas son <strong>concurrentes</strong> cuando sus <strong>líneas de acción</strong> se cortan en un mismo punto. En ese caso podemos sustituirlas por una sola fuerza resultante equivalente.</p>
 <p>Para calcular el valor de la fuerza resultante, se descompone cada fuerza en sus componentes <span class="math inline">\(F_X\)</span>, <span class="math inline">\(F_Y\)</span>, y se suman. Desde el punto de vista vectorial:</p>
 <div class="bloque bloque-formula"><p class="marco-titulo">Suma vectorial</p>
@@ -203,6 +196,7 @@
 </div>
 </div>
 </section>
+</details>
 <section class="level2" data-number="3.4" id="momento-de-una-fuerza">
 <h2 class="" data-number="3.4"><span class="header-section-number">3.4</span> Momento de una fuerza</h2>
 <p>Una fuerza cuya línea de acción no pasa por el punto O produce un <strong>momento respecto de O</strong> y tiende a hacer girar el cuerpo.</p>
@@ -221,9 +215,9 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <h2 class="" data-number="3.5"><span class="header-section-number">3.5</span> Condiciones de equilibrio</h2>
 <p>Para que un sólido se encuentre en equilibrio, deben darse dos condiciones fundamentales:</p>
 <ul>
-<li><p>El sólido no debe <strong>trasladarse</strong> en ninguna dirección, por lo que la <strong>fuerza resultante</strong> de todas las fuerzas que actúen sobre él debe ser <strong>nula</strong>:</p>
+<li><p>El sólido no debe <strong>trasladarse</strong> en ninguna dirección, por lo que la <strong>suma de todas las fuerzas</strong> que actúan sobre él debe ser <strong>cero</strong>:</p>
 <p><span class="math display">\[\sum \vec{F_{i}}=0\]</span></p></li>
-<li><p>El sólido no debe <strong>girar</strong> en ningún eje, por lo que el <strong>momento resultante</strong> de todos los momentos que actúen sobre él debe ser <strong>nulo</strong>:</p>
+<li><p>El sólido no debe <strong>girar</strong> en ningún eje, por lo que la <strong>suma de todos los momentos</strong> que actúan sobre él debe ser <strong>cero</strong>:</p>
 <p><span class="math display">\[\sum \vec{M_{i}}=0\]</span></p></li>
 </ul>
 <p>Estas condiciones pueden establecerse para cada uno de los tres ejes principales del espacio (x, y, z), por lo que tendríamos <strong>6 ecuaciones de equilibrio</strong> de un sólido (tres con las fuerzas y tres con los momentos).</p>
@@ -233,6 +227,12 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <section class="level3" data-number="3.5.1" id="ejemplo-barra-cable">
 <h3 class="" data-number="3.5.1"><span class="header-section-number">3.5.1</span> Ejemplo resuelto: barra sostenida por un cable</h3>
 <div class="marco marco-nota"><p class="marco-titulo">Dos significados de «tensión»</p><p>La <strong>tensión de un cable</strong> es una <strong>fuerza</strong>: la que el cable ejerce, tirando, sobre la pieza que sujeta. Se representa con <span class="math inline">\(T\)</span> y se mide en <strong>newtons (N)</strong>. No la confundas con la tensión <span class="math inline">\(\sigma\)</span> de los ensayos de materiales, que es una fuerza por unidad de superficie y se mide en pascales (Pa). Cuando un enunciado pide «la tensión del cable», pide esa fuerza en newtons.</p></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
+<p><a href="../content/resources/letrero_barra_cable.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Letrero liso colgado de una barra horizontal articulada en una fachada blanca; un cable inclinado une el extremo de la barra con la pared, más arriba." class="img-fluid figure-img" src="../content/resources/letrero_barra_cable.jpg" style="width:100%;max-width:700px"/></a></p>
+<figcaption>Un letrero colgado de una barra sujeta por un cable: el mismo tipo de estructura que el ejemplo y la práctica, aunque allí cambian los puntos donde se atan el cable y la carga. Imagen generada con IA (Gemini), retocada y revisada por mí. <a href="../content/resources/letrero_barra_cable.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
+</div>
 <div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo resuelto. Barra sostenida por un cable.</p>
 <p>Una barra horizontal AB de 2,5 m y 30 kg está articulada a una pared en A. Un cable une el extremo B con un punto de la pared situado por encima de A y forma 30° con la barra. Del extremo B cuelga una carga de 50 kg. Calcula la tensión del cable y las componentes de la reacción en la articulación. Toma <span class="math inline">\(g = \text{9,81}\ \text{m/s}^2\)</span>.</p>
 <p><strong><em>Solución</em></strong></p>
@@ -284,6 +284,12 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 </ol>
 <hr/>
 <p><strong>2.</strong> Una puerta de 400 N de peso y 2 m de alto por 1 m de ancho se soporta en dos bisagras que se sitúan a 1,5 m una de otra y la misma distancia de los extremos superior e inferior de la puerta. Las dos bisagras están en el mismo borde vertical de la puerta, y el peso actúa en el centro del rectángulo, a 0,5 m de ese borde. Supón que la bisagra inferior solo ejerce fuerza horizontal y que todo el peso de la puerta lo recoge la bisagra superior.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
+<p><a href="../content/resources/puerta_ejercicio2.svg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Puerta de 2 m de alto y 1 m de ancho con dos bisagras en el mismo borde, separadas 1,5 m y a 0,25 m de los extremos. El peso, 400 N, actúa en el centro, a 0,5 m de ese borde." class="img-fluid figure-img" src="../content/resources/puerta_ejercicio2.svg" style="width:100%;max-width:380px"/></a></p>
+<figcaption>Medidas de la puerta del ejercicio 2. <a href="../content/resources/puerta_ejercicio2.svg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
+</div>
 <ol type="a">
 <li>Realiza la representación vectorial del sistema de fuerzas.</li>
 <li>Calcula el valor de las fuerzas que se ejercen en cada bisagra. <em>(Solución: bisagra superior:</em> <span class="math inline">\(F_R = 421,64 \text{ N}\)</span> ; bisagra inferior: <span class="math inline">\(R = F_X = 133,33 \text{ N}\)</span>)</li>
@@ -319,6 +325,12 @@ En el Sistema Internacional, el momento se mide en <strong>newtons-metro (N·m)<
 <hr/>
 <p><strong>5 (PAU).</strong> Para colgar un cartel en la fachada de un edificio, se usa una barra horizontal con un extremo fijo en la pared a cierta altura. El otro extremo de la barra se sujeta con un cable tensor que se fija a la pared 3,2 m por encima del apoyo fijo de la barra.</p>
 <p>La barra mide 2,8 m de largo y su masa es despreciable. El cartel es cuadrado, de 1,9 m de lado y 52,3 kg. Cuelga del punto central de su lado superior mediante un cable fijado a la barra, de modo que el extremo derecho del cartel queda alineado con el extremo derecho de la barra. Toma <span class="math inline">\(g = 9,81 \text{ m/s}^2\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
+<p><a href="../content/resources/cartel_ejercicio5.svg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Barra horizontal de 2,8 m articulada en la pared en A. Un cable une su extremo con un punto de la pared 3,2 m por encima de A. De la barra cuelga un cartel cuadrado de 1,9 m y 52,3 kg, alineado con el extremo de la barra." class="img-fluid figure-img" src="../content/resources/cartel_ejercicio5.svg" style="width:100%;max-width:360px"/></a></p>
+<figcaption>Barra, cable y cartel del ejercicio 5. <a href="../content/resources/cartel_ejercicio5.svg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
+</div>
 <p>Se pide:</p>
 <ol type="a">
 <li>Dibujar el diagrama del sólido libre indicando correctamente el sentido de todas las fuerzas.</li>

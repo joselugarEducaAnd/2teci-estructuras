@@ -49,7 +49,13 @@
 <figcaption>Cercha</figcaption>
 </figure>
 </div>
-<div class="marco marco-nota"><p><strong>Ampliación.</strong> Las cerchas no entran en el examen de esta unidad salvo que se diga lo contrario en clase.</p></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure" style="display:block;text-align:center;margin-left:auto;margin-right:auto">
+<p><a href="../content/resources/foto_puente_hierro_san_juan.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Costado de un puente metálico azul y blanco formado por barras que dibujan triángulos." class="img-fluid figure-img" src="../content/resources/foto_puente_hierro_san_juan.jpg" style="width:100%;max-width:700px"/></a></p>
+<figcaption>Puente de hierro de San Juan de Aznalfarache (Sevilla): sus costados son cerchas. Foto: Zarateman, <a href="https://commons.wikimedia.org/wiki/File:San_Juan_de_Aznalfarache_-_Puente_de_hierro_sobre_el_Guadalquivir_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0</a>. <a href="../content/resources/foto_puente_hierro_san_juan.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
+</div>
+<div class="marco marco-nota"><p><strong>Ampliación.</strong> Esta página es voluntaria: en clase no la vamos a trabajar. Si solo lees un método, que sea el de los nudos (5.3), que es el más usado.</p></div>
 <div class="marco marco-teoria"><p class="marco-titulo">Cerchas</p><p>Una cercha transmite las cargas mediante barras unidas en nudos. En esta página aprenderás a calcular sus reacciones y los esfuerzos de sus barras.</p></div>
 <p>Las <strong>estructuras de barras articuladas</strong> se utilizan en grúas, torres, puentes, etc. En la modelización de estas estructuras supondremos que son <strong>bidimensionales</strong>, como hemos hecho con las vigas.</p>
 <p>También supondremos que:</p>
@@ -82,25 +88,12 @@
 </table>
 <section class="level2" data-number="5.1" id="sistemas-isostáticos-e-hiperestáticos">
 <h2 class="" data-number="5.1"><span class="header-section-number">5.1</span> Sistemas isostáticos e hiperestáticos</h2>
-<p>Las estructuras articuladas se fijan mediante apoyos. Si llamamos <strong><span class="math inline">\(b\)</span></strong> al <strong>número de barras</strong> y <strong><span class="math inline">\(n\)</span></strong> al <strong>número de nudos</strong>, teniendo en cuenta el número de incógnitas en los apoyos (según las ecuaciones de equilibrio), los sistemas se clasifican así:</p>
-<p><strong>Exteriormente</strong>, el recuento de incógnitas debe interpretarse junto con la geometría de las restricciones:</p>
+<p>Las estructuras articuladas se fijan mediante apoyos. Si llamamos <strong><span class="math inline">\(b\)</span></strong> al <strong>número de barras</strong> y <strong><span class="math inline">\(n\)</span></strong> al <strong>número de nudos</strong>, para saber si puedes calcular una cercha con lo que sabes, comprueba dos cosas:</p>
 <ul>
-<li><strong>Inestable:</strong> faltan restricciones independientes o su disposición permite un movimiento.</li>
-<li><strong>Isostático:</strong> hay tres restricciones independientes, dispuestas de manera estable, y las reacciones se obtienen con las ecuaciones de equilibrio.</li>
-<li><strong>Hiperestático:</strong> existen restricciones redundantes y hacen falta relaciones adicionales de deformación.</li>
+<li>Que los apoyos den tres reacciones bien puestas.</li>
+<li>Que las barras formen triángulos, sin dejar ningún cuadro sin diagonal, y cumplan <span class="math inline">\(b = 2n - 3\)</span>.</li>
 </ul>
-<p><strong>Interiormente</strong>, en función del <strong>exceso o defecto de barras</strong>:</p>
-<ul>
-<li><strong>Inestable:</strong> <span class="math inline">\(b &lt; 2n - 3\)</span></li>
-<li><strong>Isostático:</strong> <span class="math inline">\(b = 2n - 3\)</span></li>
-<li><strong>Hiperestático:</strong> <span class="math inline">\(b &gt; 2n - 3\)</span></li>
-</ul>
-<p>Para una cercha plana simple, las condiciones de recuento habituales son:</p>
-<div class="bloque bloque-formula"><p class="marco-titulo">Comprobación necesaria de isostaticidad</p>
-<p><span class="math display">\[\text{3 restricciones exteriores independientes y estables}\]</span> <span class="math display">\[b = 2n - 3\]</span></p>
-</div>
-<p>Estas igualdades son comprobaciones necesarias en los casos habituales, pero la geometría debe revisarse: contar incógnitas y barras no sustituye a comprobar la estabilidad.</p>
-<p>Nosotros nos limitaremos a ver estructuras isostáticas en este curso.</p>
+<p>Si se cumplen las dos, la cercha es <strong>isostática</strong>. Si faltan barras, la cercha se deforma; si sobran, es <strong>hiperestática</strong>. Las cerchas de los tres ejemplos cumplen las dos condiciones.</p>
 </section>
 <section class="level2" data-number="5.2" id="métodos-de-cálculo-de-estructuras-de-barras">
 <h2 class="" data-number="5.2"><span class="header-section-number">5.2</span> Métodos de cálculo de estructuras de barras</h2>
@@ -135,8 +128,7 @@
 </div>
 <section class="level3 unnumbered" id="comprobación-de-isostaticidad">
 <h3 class="unnumbered">Comprobación de isostaticidad</h3>
-<p>La disposición mostrada es estable y tiene tres restricciones exteriores independientes; además, hay igual número de incógnitas (<span class="math inline">\(R_{AX}, R_{AY}, R_{BX}\)</span>) que de ecuaciones (<span class="math inline">\(\sum F_x = 0; \sum F_y = 0; \sum M = 0\)</span>).</p>
-<p>También es isostática interiormente, ya que el número de barras <span class="math inline">\(b = 5\)</span> cumple la condición <span class="math inline">\(b = 2n-3\)</span> (siendo <span class="math inline">\(n=4\)</span> el número de nudos).</p>
+<p>Los apoyos dan tres reacciones bien puestas (<span class="math inline">\(R_{AX}\)</span>, <span class="math inline">\(R_{AY}\)</span> y <span class="math inline">\(R_{BX}\)</span>), es decir, entre todas impiden cualquier movimiento. Además, las barras forman triángulos, hay <span class="math inline">\(b = 5\)</span> barras y <span class="math inline">\(n = 4\)</span> nudos, y se cumple <span class="math inline">\(b = 2n - 3\)</span>. La cercha es isostática.</p>
 </section>
 <section class="level3 unnumbered" id="diagrama-de-fuerzas-y-reacciones">
 <h3 class="unnumbered">1. Diagrama de fuerzas y Reacciones</h3>
@@ -221,7 +213,7 @@ T_{AD} = \frac{T_{CD}}{\cos\theta} = \frac{400}{\cos 45^\circ} = \mathbf{565,69\
 </div>
 <section class="level3 unnumbered" id="comprobación-de-isostaticidad-1">
 <h3 class="unnumbered">Comprobación de isostaticidad</h3>
-<p>La disposición mostrada es estable y tiene tres restricciones exteriores independientes; además, hay igual número de incógnitas (<span class="math inline">\(R_{Ay}, R_{Gx}, R_{Gy}\)</span>) que de ecuaciones (<span class="math inline">\(\sum F_x = 0; \sum F_y = 0; \sum M = 0\)</span>), y también es isostática interiormente, ya que el número de barras <span class="math inline">\(b = 11\)</span> cumple <span class="math inline">\(b = 2n-3\)</span> (siendo <span class="math inline">\(n=7\)</span> el número de nudos).</p>
+<p>Los apoyos dan tres reacciones bien puestas (<span class="math inline">\(R_{Ay}\)</span>, <span class="math inline">\(R_{Gx}\)</span> y <span class="math inline">\(R_{Gy}\)</span>), es decir, entre todas impiden cualquier movimiento. Además, las barras forman triángulos, hay <span class="math inline">\(b = 11\)</span> barras y <span class="math inline">\(n = 7\)</span> nudos, y se cumple <span class="math inline">\(b = 2n - 3\)</span>. La cercha es isostática.</p>
 </section>
 <section class="level3 unnumbered" id="cálculo-de-reacciones">
 <h3 class="unnumbered">1. Cálculo de Reacciones</h3>
@@ -271,20 +263,7 @@ T_{AD} = \frac{T_{CD}}{\cos\theta} = \frac{400}{\cos 45^\circ} = \mathbf{565,69\
 </section>
 <section class="level2" data-number="5.5" id="método-gráfico-de-cremona">
 <h2 class="" data-number="5.5"><span class="header-section-number">5.5</span> Método gráfico de Cremona</h2>
-<p>El método de Cremona es un procedimiento gráfico basado en el método de los nudos.</p>
-<p>Consiste en lo siguiente:</p>
-<ol type="1">
-<li>Dibujamos la estructura indicando las <strong>cargas</strong> y calculando las <strong>reacciones</strong>.</li>
-<li>Asignamos un número a cada <strong>zona del perímetro externo</strong> situada entre dos fuerzas (ya sean cargas o reacciones).</li>
-<li>Asignamos un número a cada <strong>zona interna</strong> situada entre las barras de la estructura.</li>
-<li>Dibujamos el <strong>polígono de fuerzas exteriores y reacciones</strong>.</li>
-<li>Consideramos cada nudo aisladamente, estableciendo <strong>dos ecuaciones de equilibrio para cada nudo</strong>. Comenzaremos por un nudo en el que concurran dos barras.</li>
-<li>Operamos con nudos sucesivos, eligiéndolos de forma que al resolverlos sólo existan dos barras cuyas fuerzas sean desconocidas.</li>
-<li>Determinamos las incógnitas teniendo en cuenta que <strong>las fuerzas exteriores e interiores constituyen polígonos cerrados</strong>.</li>
-<li>Iniciamos la construcción de gráficas. Dibujaremos <strong>polígonos cerrados de fuerzas para cada uno de los nudos</strong>, combinados de forma que <strong>cada fuerza actuante en una barra</strong>, que será común a dos nudos, <strong>solamente se represente una vez</strong>.</li>
-<li>Medimos las fuerzas en el polígono de Cremona y las pasamos a una tabla. Las tensiones que se <strong>acerquen</strong> al nudo serán de <strong>compresión</strong> y las que se <strong>alejen</strong> serán de <strong>tracción</strong>.</li>
-</ol>
-<p>Como siempre, lo veremos mejor con un ejemplo resuelto.</p>
+<p>El método de Cremona es un procedimiento gráfico basado en el método de los nudos. Es un dibujo a escala: cada fuerza es una línea y su longitud te dice cuánto vale. Los pasos se ven mejor en el ejemplo.</p>
 <div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo resuelto: Método de Cremona (Clic para desplegar)</p>
 <p>Empleando el método gráfico de Cremona, calcula las tensiones de las barras de la siguiente estructura de barras, donde A es un apoyo articulado y D es un apoyo libre.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -295,8 +274,7 @@ T_{AD} = \frac{T_{CD}}{\cos\theta} = \frac{400}{\cos 45^\circ} = \mathbf{565,69\
 </div>
 <section class="level3 unnumbered" id="comprobación-de-isostaticidad-2">
 <h3 class="unnumbered">Comprobación de isostaticidad</h3>
-<p>La disposición mostrada es estable y tiene tres restricciones exteriores independientes; además, hay igual número de incógnitas (<span class="math inline">\(R_{Ax}, R_{Ay}, R_{Dy}\)</span>) que de ecuaciones (<span class="math inline">\(\sum F_x = 0; \sum F_y = 0; \sum M = 0\)</span>).</p>
-<p>También es isostática interiormente, ya que el número de barras <span class="math inline">\(b = 7\)</span> cumple <span class="math inline">\(b = 2n-3\)</span> (siendo <span class="math inline">\(n=5\)</span> el número de nudos).</p>
+<p>Los apoyos dan tres reacciones bien puestas (<span class="math inline">\(R_{Ax}\)</span>, <span class="math inline">\(R_{Ay}\)</span> y <span class="math inline">\(R_{Dy}\)</span>), es decir, entre todas impiden cualquier movimiento. Además, las barras forman triángulos, hay <span class="math inline">\(b = 7\)</span> barras y <span class="math inline">\(n = 5\)</span> nudos, y se cumple <span class="math inline">\(b = 2n - 3\)</span>. La cercha es isostática.</p>
 </section>
 <section class="level3 unnumbered" id="cálculo-de-reacciones-1">
 <h3 class="unnumbered">1. Cálculo de Reacciones</h3>
